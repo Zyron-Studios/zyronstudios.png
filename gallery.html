@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Lindi's Kitchen</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+<style>
+    .gallery-hero {
+        padding: 150px 5% 50px;
+        text-align: center;
+        background: #f9f9f9;
+    }
+
+    /* A simple, clean, auto-filling professional grid layout */
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-auto-rows: 280px; /* Ensures perfectly even, matching squares */
+        gap: 20px; /* Clean, uniform spacing between photos */
+        padding: 50px 5%;
+        margin-bottom: 100px;
+    }
+
+    .gallery-item {
+        overflow: hidden;
+        border-radius: 6px; /* Clean, subtle premium corners */
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05); /* Soft, professional shadow */
+        width: 100%;
+        height: 100%;
+    }
+
+    .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Keeps food photography beautifully framed without distorting */
+        display: block;
+        transition: transform 0.5s ease;
+    }
+
+    /* Elegant, subtle zoom effect when hovered */
+    .gallery-item:hover img {
+        transform: scale(1.04);
+    }
+
+    /* Perfectly adapts to one single column on mobile phones */
+    @media (max-width: 600px) {
+        .gallery-grid {
+            grid-template-columns: 1fr;
+            grid-auto-rows: 320px;
+            gap: 15px;
+            padding: 30px 5%;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header class="lk-header">
+    <nav class="lk-navbar">
+        <div class="lk-logo-container">
+            <a href="index.html" class="logo-text-wrapper">
+                <span class="logo-main">LINDAPC</span>
+                <span class="logo-sub">Catering Service</span>
+            </a>
+        </div>
+        
+        <ul class="lk-nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#services">Our Services</a></li>
+            <li><a href="gallery.html" class="active">Gallery</a></li>
+            <li><a href="menu.html">Curated Menus</a></li>
+            <li><a href="index.html#location">Find Us</a></li>
+            <li><a href="index.html#contact">Enquiries</a></li>
+        </ul>
+
+        <div class="lk-nav-cta">
+            <a href="index.html#contact" class="lk-cta-btn">REQUEST QUOTE</a>
+        </div>
+    </nav>
+</header>
+
+<section class="gallery-hero">
+    <span class="gold-tag" onclick="showAuthBox()" style="cursor: pointer;">Visual Feast</span>
+    <h2 style="font-size: 3.5rem; font-family: 'Playfair Display';">A Decade of Excellence</h2>
+    <p>From luxury weddings to high-profile corporate galas.</p>
+
+    <div id="admin-panel" style="display:none; position: fixed; top: 0; left: 0; width: 100%; background: #0a192f; color: white; padding: 20px; z-index: 9999; border-bottom: 2px solid #b89b5e; text-align: center;">
+        <div id="auth-section">
+            <p style="margin-bottom: 10px; font-size: 14px;">Administrator Login</p>
+            <input type="password" id="auth-code" placeholder="Enter Code" style="padding: 10px; border-radius: 4px; border: none; width: 200px;">
+            <button onclick="checkAuth()" style="padding: 10px 20px; background: #b89b5e; color: white; border: none; cursor: pointer; font-weight: bold; border-radius: 4px;">GO</button>
+        </div>
+        
+        <div id="upload-section" style="display:none;">
+            <p style="margin-bottom: 10px;">Add New Gallery Photo</p>
+            <input type="text" id="image-url" placeholder="Paste Image Link Here (from Imgbb)" style="padding: 10px; width: 300px; border-radius: 4px; border: none;">
+            <input type="text" id="image-category" placeholder="What is this? (e.g. Wedding)" style="padding: 10px; width: 200px; border-radius: 4px; border: none;">
+            <button onclick="addPhoto()" id="post-btn" style="padding: 10px 20px; background: #b89b5e; color: white; border: none; cursor: pointer; font-weight: bold; border-radius: 4px;">POST TO WEBSITE</button>
+            <button onclick="closeAdmin()" style="margin-left: 10px; background: none; color: white; border: 1px solid white; cursor: pointer; padding: 10px; border-radius: 4px;">CANCEL</button>
+        </div>
+    </div>
+</section>
+
+<section class="gallery-grid"></section>
+
+<footer class="grand-footer">
+    <div class="footer-grid">
+        <div class="footer-col brand-col">
+            <img src="Images/logo2.png" alt="White Logo" class="footer-logo">
+            <p>Providing professional, luxury catering services across Johannesburg and Gauteng since 2009.</p>
+            <div class="footer-socials"; style="align-items: center; align-content: center;">
+                    <a href="https://www.facebook.com/lindi.s.kitchen.lindi.s.kitchen"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/ndlovulindy83/"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/278226334795"><i class="fab fa-whatsapp"></i></a>
+                </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="menu.html">The Menu</a></li>
+                <li><a href="services.html">Our Services</a></li>
+                <li><a href="gallery.html">Portfolio</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Corporate</h4>
+            <ul>
+                <li><a href="legal.html#terms">Terms of Service</a></li>
+                <li><a href="legal.html#privacy">Privacy Policy</a></li>
+                <li><a href="index.html#contact">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Business Hours</h4>
+            <p>Mon - Fri: 08:00 - 18:00</p>
+            <p>Sat - Sun: Event Dependent</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Lindi's Kitchen. Crafted with Precision.</p>
+        <p>Developed by Kemakoded.</p>
+    </div>
+</footer>
+
+<script>
+    // Just drop your image file paths here. Easy!
+    const myImages = [
+        "Images/kos1.jpeg",
+        "Images/kos2.jpeg",
+        "Images/kos3.jpeg",
+        "Images/kos4.jpeg"
+        // You can add a 5th, 6th, or 20th image path here whenever you like
+    ];
+
+    function loadSimpleGrid() {
+        const grid = document.querySelector('.gallery-grid');
+        if (!grid) return;
+        grid.innerHTML = ''; // Clear out any glitches
+
+        myImages.forEach(url => {
+            const html = `
+                <div class="gallery-item">
+                    <img src="${url}" alt="Lindi's Kitchen Catering">
+                </div>
+            `;
+            grid.insertAdjacentHTML('beforeend', html);
+        });
+    }
+
+    // Run instantly when page finishes loading
+    document.addEventListener("DOMContentLoaded", loadSimpleGrid);
+</script>
+
+</body>
+</html>
