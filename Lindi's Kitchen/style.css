@@ -1,0 +1,2149 @@
+/* 1. CORE VARIABLES & RESET */
+:root {
+    --navy: #0a192f;
+    --deep-charcoal: #050b16;
+    --gold: #b89b5e;
+    --gold-bright: #d4af37;
+    /* For high-impact text */
+    --silver: #c0c0c0;
+    --white: #ffffff;
+    --off-white: #f8f9fa;
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    color: var(--navy);
+    background-color: var(--white);
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+/* 2. NAVIGATION OVERRIDE */
+header {
+    background: var(--navy);
+    width: 100%;
+    position: fixed;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    background: var(--navy);
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 5%;
+    overflow: visible !important;
+    /* CRITICAL: Allows logo to hang */
+}
+
+.nav-logo-top {
+    height: 50px;
+}
+
+/* Logo Container Layout */
+.logo-text-wrapper {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 5px 0;
+    line-height: 0.85;
+    /* Tighter spacing for a professional look */
+}
+
+/* Big, Bold, White Main Text */
+.logo-main {
+    color: #ffffff;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Small, Gold, Cursive Subtext with Shimmer Effect */
+.logo-sub {
+    font-family: 'Dancing Script', cursive;
+    /* Ensure this is linked in your HTML <head> */
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-top: 2px;
+    letter-spacing: 1px;
+    color: #d4af37;
+    padding-bottom: 4px;
+
+
+    /* Gold Gradient Effect */
+    background: linear-gradient(to right,
+            #bf953f 0%,
+            #fcf6ba 25%,
+            #b38728 50%,
+            #fbf5b7 75%,
+            #aa771c 100%);
+
+    /* Standard and Webkit properties for compatibility */
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+    color: #d4af37;
+    /* Fallback for older browsers */
+
+    display: inline-block;
+}
+
+/* Optional: Subtle hover effect to keep it "cool" */
+.logo-text-wrapper:hover .logo-main {
+    transition: 0.3s ease;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* --- HANGING NAV LOGO --- */
+.nav-logo-hanging {
+    height: 60px;
+    /* Reduced size to prevent 'hanging' below nav */
+    width: auto;
+    display: block;
+    opacity: 1;
+    transition: var(--transition);
+    object-fit: contain;
+    /* Smooth transition for the glow */
+    filter: drop-shadow(0 0 0 rgba(184, 155, 94, 0));
+    z-index: 1001;
+    /* Start with no glow */
+}
+
+.nav-logo-hanging:hover {
+    transform: scale(1.05);
+    /* Slight pop */
+    /* The Gold Glow Effect */
+    filter: drop-shadow(0 0 8px #b89b5e);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    margin: 0;
+    align-items: center;
+    padding: 0;
+    position: static;
+    transform: none;
+    /* Keeps 'Home' perfectly centered */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--white);
+    font-weight: 500;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--silver);
+}
+
+.nav-links a.active {
+    color: var(--gold);
+}
+
+/* 3. BUTTONS & CTAS */
+.cta-button {
+    background: transparent;
+    color: var(--gold-bright);
+    padding: 12px 20px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    border: 2px solid var(--gold-bright);
+    border-radius: 0px;
+    cursor: pointer;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    margin-right: 0;
+}
+
+.cta-button:hover {
+    background: var(--gold-bright);
+    color: var(--navy);
+}
+
+.outline-btn-dark {
+    padding: 15px 30px;
+    border: 2px solid var(--navy);
+    color: var(--navy);
+    font-weight: 800;
+    margin-top: 20px;
+    display: inline-block;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.outline-btn-dark:hover {
+    background: var(--navy);
+    color: var(--white);
+}
+
+/* 4. HERO (3-PANEL SYSTEM WITH FADES) */
+.hero-container {
+    background-color: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100vh;
+    width: 100%;
+    gap: 0;
+    position: relative;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Bottom Fade to White Effect */
+.hero-container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    background: linear-gradient(to bottom, transparent, var(--white));
+    z-index: 5;
+}
+
+
+
+.main-logo.scale-up {
+    width: 400px;
+    /* Bigger logo */
+    z-index: 10;
+    transition: transform 0.5s ease;
+}
+
+/* --- HERO LOGO & TAGLINE (MODERN CLEAN) --- */
+.main-logo-hero {
+    width: 350px;
+    /* Much bigger centerpiece size */
+    max-width: 90vw;
+    height: auto;
+    margin-bottom: 20px;
+    /* Optional: subtle gold glow on the main logo too */
+    filter: drop-shadow(0 0 15px rgba(184, 155, 94, 0.3));
+}
+
+/* --- THE GLOWING/GROWING TAGLINE --- */
+.hero-tagline.glow-text {
+    font-size: 2.8rem;
+    /* Massive - almost as big as the panel */
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    color: var(--gold-bright);
+    text-transform: uppercase;
+    display: block;
+    margin-top: 20px;
+    transition: all 0.5s ease;
+    cursor: default;
+    z-index: 20;
+    letter-spacing: 2px;
+}
+
+/* --- HERO LOGO CENTER --- */
+.hero-logo-center {
+    flex: 2;
+    /* Takes up more central space */
+    text-align: center;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+}
+
+/* --- THE LUXURY TAGLINE --- */
+.hero-tagline-luxury {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    /* Slightly smaller for a more "expensive" feel */
+    font-weight: 900;
+    /* Thin, elegant weight */
+    color: var(--navy);
+    /* That nice Gqeberha excellence gold */
+    text-transform: uppercase;
+    letter-spacing: 15px;
+    /* Wide spacing for high-end look */
+    line-height: 1.2;
+    transition: var(--transition);
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+    opacity: 0.9;
+    cursor: default;
+
+}
+
+.hero-tagline-modern {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    /* Clean font */
+    font-weight: 300;
+    /* Light and airy for luxury */
+    font-size: 2.2rem;
+    color: var(--navy);
+    /* Using the same gold from your "Gqeberha's Choice" tag */
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    margin-top: 20px;
+    z-index: 20;
+    position: relative;
+    transition: all 0.5s ease;
+}
+
+.brand-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Centers items horizontally */
+    text-align: center;
+    /* Centers the text paragraph */
+}
+
+/* --- THE HOVER REVEAL --- */
+.hero-branding:hover .hero-tagline-luxury {
+    letter-spacing: 15px;
+    /* Subtle growth */
+    opacity: 1;
+    font-weight: 400;
+    /* Very slight bolding */
+    text-shadow: 0 4px 10px rgba(184, 155, 94, 0.2);
+}
+
+/* Hover Effect: Glow and Grow */
+.hero-branding:hover .glow-text {
+    transform: scale(1.1);
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.6), 0 0 40px rgba(212, 175, 55, 0.4);
+    color: #fff;
+    /* Shifts to white glow */
+}
+
+.hero-branding:hover .hero-tagline-modern {
+    font-weight: 600;
+    letter-spacing: 12px;
+    text-shadow: 0 0 15px rgba(184, 155, 94, 0.3);
+}
+
+/* --- THE BLUE RIBBON (SCROLL TO TOP) --- */
+
+/* --- WHO IS LINDI SECTION --- */
+.about-lindi-section {
+    padding: 120px 10%;
+    background: var(--white);
+}
+
+.lindi-container {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.lindi-text {
+    flex: 1.2;
+}
+
+.lindi-text h2 {
+    font-size: 3.5rem;
+    margin-bottom: 25px;
+}
+
+.lindi-text p {
+    font-size: 1.15rem;
+    margin-bottom: 20px;
+    color: #444;
+    line-height: 1.8;
+}
+
+.lindi-image-box {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    /* Space for the fog effect to breathe */
+}
+
+.lindi-image-box img {
+    width: 100%;
+    border-radius: 50%;
+    /* Makes the image a circle */
+    filter: sepia(20%);
+
+    /* The first number (50%) is where the image is solid. 
+       The second number (100%) is where it becomes completely transparent (the fog). */
+    -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0) 60%);
+    mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0) 60%);
+
+    box-shadow: none;
+}
+
+.lindi-signature {
+    position: absolute;
+    bottom: -30px;
+    right: -20px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.5rem;
+    color: var(--gold);
+    background: var(--navy);
+    padding: 15px 30px;
+    color: white;
+}
+
+.ribbon-content {
+    color: white;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 15px;
+}
+
+.ribbon-content i {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.ribbon-content span {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* Ensure ribbon is hidden at the very top if desired, or let it float */
+html {
+    scroll-behavior: smooth;
+}
+
+/* --- BIG HANGING LOGO --- */
+.logo-box {
+    width: 180px;
+    position: absolute;
+    height: 100%;
+    top: 10px;
+    left: 5%;
+    z-index: 1100;
+    display: flex;
+    min-width: 150px;
+    align-items: center;
+    background: transparent;
+    padding-top: 15px;
+}
+
+.logo-box a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.nav-logo-hanging {
+    height: 100;
+    /* Allow width to dictate size */
+    width: auto;
+    /* Large, premium size */
+
+    position: absolute;
+    top: -10px;
+    /* Pulls it slightly above the top of the nav */
+    left: 0;
+
+    /* This makes it sit OVER the food images */
+    z-index: 9999;
+
+    /* Adds a luxury drop shadow so it doesn't blend into the food */
+    filter: drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.3));
+
+    transition: transform 0.3s ease;
+    display: block;
+    max-height: 100%;
+    pointer-events: auto;
+    /* Ensures you can still click it */
+}
+
+.nav-logo-hanging:hover {
+    filter: drop-shadow(0 0 10px #b89b5e);
+    transform: scale(1.05);
+    /* Slight swell when hovered */
+}
+
+/* --- MENU PAGE STYLES --- */
+
+.menu-hero {
+    height: 40vh;
+    background: var(--navy);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.menu-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 50px 0;
+}
+
+.tab-btn {
+    padding: 10px 25px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--navy);
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+    background: var(--gold);
+    color: white;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    padding: 0 10% 100px;
+}
+
+.menu-item {
+    background: var(--white);
+    border: 1px solid #eee;
+    transition: var(--transition);
+}
+
+.menu-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+}
+
+.menu-img {
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.menu-price {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: var(--navy);
+    color: white;
+    padding: 8px 15px;
+    font-weight: 800;
+}
+
+/* --- LUXURY MENU OVERHAUL --- */
+
+.luxury-menu-wrap {
+    background: #ffffff;
+    padding-bottom: 100px;
+}
+
+/* Sophisticated Filter Bar */
+.category-filter-bar {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 60px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.filter-link {
+    background: none;
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #999;
+    cursor: pointer;
+    position: relative;
+    transition: var(--transition);
+}
+
+.filter-link.active,
+.filter-link:hover {
+    color: var(--navy);
+}
+
+.filter-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--gold);
+}
+
+/* The Magazine Grid */
+.sexy-menu-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 500px;
+    gap: 30px;
+    padding: 0 8%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.menu-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0;
+    /* Keeping it sharp for luxury */
+}
+
+.menu-card.tall {
+    grid-row: span 1.5;
+}
+
+/* Makes some items stand out */
+
+.menu-card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: var(--transition);
+}
+
+.menu-image-bg {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* The Secret Sauce: The Overlay */
+.menu-content-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10, 25, 47, 0.9) 10%, transparent 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 40px;
+    color: white;
+    opacity: 0.9;
+    transition: var(--transition);
+}
+
+.menu-cat {
+    color: var(--gold);
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.menu-content-overlay h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+/* --- LUXURY MENU HERO --- */
+.menu-hero-visual {
+    position: relative;
+    height: 60vh;
+    background: url('Images/hero-food.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.overlay-dark {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 25, 47, 0.7);
+    /* Your Navy color with transparency */
+}
+
+.hero-content-sexy {
+    position: relative;
+    z-index: 5;
+}
+
+.gold-lettering {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 8px;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.reveal-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+}
+
+.hero-line {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin: 20px auto;
+}
+
+.hero-subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+/* Make sure the wide card spans two columns on big screens */
+
+
+.menu-content-overlay p {
+    font-size: 0.9rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: var(--transition);
+    max-width: 80%;
+}
+
+/* Hover Effects */
+.menu-card:hover .menu-image-bg {
+    transform: scale(1.1);
+}
+
+.menu-card:hover .menu-content-overlay p {
+    opacity: 0.8;
+    transform: translateY(0);
+}
+
+.menu-footer {
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+}
+
+.price-tag {
+    font-weight: 800;
+    color: var(--gold-bright);
+}
+
+.view-details {
+    color: white;
+    text-decoration: none;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.menu-info {
+    padding: 30px;
+}
+
+.menu-info h3 {
+    font-size: 1.8rem;
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.menu-tags {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.menu-tags li {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    background: #f0f0f0;
+    padding: 4px 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Ensure the navbar itself doesn't hide the logo overflow */
+.navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: var(--navy);
+    /* Keeps it looking clean over the navy */
+}
+
+header,
+.navbar {
+    overflow: visible !important;
+}
+
+/* --- MOBILE TWEAKS --- */
+@media (max-width: 992px) {
+    .hero-tagline.glow-text {
+        font-size: 1.8rem;
+    }
+
+    .main-logo.scale-up {
+        width: 250px;
+    }
+
+    .bakery-seal {
+        width: 300px;
+        height: 300px;
+    }
+
+    .floating-ribbon {
+        right: 20px;
+        width: 45px;
+        height: 90px;
+    }
+
+    .lindi-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-tagline-modern {
+        font-size: 1.2rem;
+        letter-spacing: 4px;
+    }
+
+    .hero-ribbon-tails {
+        display: none;
+    }
+
+    /* Hide tails on mobile to keep it clean */
+}
+
+.hero-panel {
+    flex: 1;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    /* This ensures no white borders/rectangles show up */
+    border: none;
+    outline: none;
+    padding: 0;
+    margin: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+.hero-panel:hover {
+    flex: 1;
+    filter: brightness(0.5);
+}
+
+.hero-logo-center {
+    flex: 1.2;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    text-align: center;
+    z-index: 10;
+    /* Soft fade edges to blend into photos */
+    box-shadow: inset 50px 0 50px -50px rgba(0, 0, 0, 0.1),
+        inset -50px 0 50px -50px rgba(0, 0, 0, 0.1);
+}
+
+.panel-left {
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 80%, rgba(0, 0, 0, 0));
+}
+
+.panel-right {
+    mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 80%, rgba(0, 0, 0, 0));
+    -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 70%, rgba(0, 0, 0, 0));
+}
+
+.panel-overlay {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    opacity: 0.05;
+}
+
+/* 5. HERO BRANDING & GOLD TAGLINE */
+.main-logo {
+    width: 200px;
+    z-index: 10;
+    margin-bottom: 10px;
+}
+
+/* --- MAIN LOGO PROPORTIONS --- */
+.main-logo-hero {
+    width: 200;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.hero-branding:hover .main-logo-hero {
+    transform: scale(1.02);
+    /* Very minimal movement for professionalism */
+}
+
+.hero-tagline {
+    display: block;
+    z-index: 10;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    font-weight: 800;
+    /* Bolder */
+    color: var(--gold-bright);
+    /* Golden look */
+    font-size: 1.1rem;
+    /* Bigger */
+    margin-top: 15px;
+    text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.hero-tagline-luxury {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 10px;
+    white-space: nowrap;
+    /* Keeps it on one line */
+}
+
+.hero-branding {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--white);
+}
+
+/* 6. WELCOME & SEO CONTENT */
+.welcome-section {
+    padding: 100px 10% 60px;
+    text-align: center;
+}
+
+.gold-tag {
+    color: var(--gold);
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.welcome-section h2 {
+    font-size: 3rem;
+    margin: 15px 0;
+    color: var(--navy);
+}
+
+.subtitle {
+    max-width: 800px;
+    margin: 0 auto 60px;
+    color: #555;
+    font-size: 1.1rem;
+}
+
+/* 7. INFO GRID & CARDS */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.card {
+    padding: 45px;
+    background: var(--white);
+    border-bottom: 3px solid transparent;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-bottom-color: var(--gold);
+    background: white;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+/* 8. CATERING TIERS (WEDDING, EVENT, SMALL SCALE) */
+.catering-tiers {
+    padding: 80px 8%;
+    background: var(--off-white);
+}
+
+.tier-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.tier-box {
+    background: var(--white);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+.tier-box:hover {
+    transform: translateY(-10px);
+}
+
+.tier-img {
+    height: 260px;
+    background-size: cover;
+    background-position: center;
+}
+
+.tier-content {
+    padding: 35px;
+}
+
+.tier-content h3 {
+    margin-bottom: 15px;
+    font-size: 1.6rem;
+}
+
+.simple-link {
+    color: var(--gold);
+    font-weight: 800;
+    text-decoration: none;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    margin-top: 15px;
+    display: inline-block;
+}
+
+/* 9. PHYSICAL SPOT SECTION */
+.physical-spot {
+    display: flex;
+    align-items: center;
+    padding: 100px 8%;
+    gap: 70px;
+    background: var(--white);
+}
+
+.spot-content {
+    flex: 1;
+}
+
+.spot-image {
+    flex: 1;
+}
+
+.spot-image img {
+    width: 100%;
+    border-radius: 4px;
+    box-shadow: -25px 25px 0 var(--navy);
+}
+
+.spot-details {
+    margin: 35px 0;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.s-detail {
+    margin-bottom: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.s-detail i {
+    color: var(--gold);
+}
+
+/* 10. INNOVATION & CHEFS SECTION */
+.innovation-section {
+    background: var(--navy);
+    color: white;
+    padding: 40px 8%;
+}
+
+.innovation-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 0;
+    /* Controls vertical thickness */
+}
+
+/* --- INNOVATION GRID OVERRIDE --- */
+.innovation-grid {
+    display: flex;
+    justify-content: space-between;
+    /* This creates two wide columns for the top row */
+    grid-template-columns: 1.5fr 1fr;
+    gap: 50px;
+    /* This prevents the "squashing" effect */
+    align-items: center;
+}
+
+.inn-text {
+    /* Paragraphs now have room to breathe */
+    flex: 1.5;
+    padding-right: 50px;
+}
+
+.inn-text h2 {
+    font-size: 3.2rem;
+    margin-bottom: 30px;
+    color: var(--gold);
+    line-height: 1.1;
+}
+
+.inn-icon-column {
+    display: flex;
+    justify-content: flex-end;
+    /* Pushes the icon to the far right of the page */
+}
+
+.visit-section {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.map-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+}
+
+/* This creates the gold frame effect */
+.map-border {
+    background-color: var(--gold);
+    /* Uses your existing gold variable */
+    padding: 15px;
+    /* Adjust this for border thickness */
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    transition: transform 0.3s ease;
+}
+
+.map-border:hover {
+    transform: translateY(-5px);
+    /* Subtle lift on hover */
+}
+
+.map-border iframe {
+    display: block;
+    border-radius: 4px;
+    /* Rounds the corners of the map slightly to match */
+}
+
+.african-pot-column {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    border-left: 1px solid rgba(184, 155, 94, 0.3);
+}
+
+.african-pot-icon-large {
+    width: 120px;
+    /* Scaled down slightly to fit better */
+    height: 120px;
+    background-color: var(--gold);
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M480 224H32c-17.67 0-32 14.33-32 32s14.33 32 32 32h448c17.67 0 32-14.33 32-32S497.7 224 480 224zM320 288c-17.67 0-32-14.33-32-32c0-17.67 14.33-32 32-32s32 14.33 32 32C352 273.7 337.7 288 320 288zM192 288c-17.67 0-32-14.33-32-32c0-17.67 14.33-32 32-32s32 14.33 32 32C224 273.7 209.7 288 192 288zM416 352c0 53.02-42.98 96-96 96H192c-53.02 0-96-42.98-96-96h-32c0 70.69 57.31 128 128 128h128c70.69 0 128-57.31 128-128H416zM280.6 65.38C296.8 61.21 313.1 57.65 329.4 54.67C313.1 40.85 292.8 32 272 32c-17.67 0-32 14.33-32 32C240 68.74 246 73.01 254.3 75.6C263.2 71.91 271.7 68.42 280.6 65.38zM240 96c0 17.67 14.33 32 32 32h16c17.67 0 32-14.33 32-32S305.7 64 288 64h-16C254.3 64 240 78.33 240 96zM256 128H288c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32h-32C238.3 64 224 78.33 224 96C224 113.7 238.3 128 256 128z"></path></svg>');
+    mask-image: url('data:image/svg+xml;utf8,...');
+    /* Same SVG path */
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+}
+
+
+.african-pot-icon-big {
+    width: 150px;
+    /* Big impact size */
+    height: 150px;
+    background-color: var(--gold);
+
+    /* Using the potjie SVG mask */
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M480 224H32c-17.67 0-32 14.33-32 32s14.33 32 32 32h448c17.67 0 32-14.33 32-32S497.7 224 480 224zM320 288c-17.67 0-32-14.33-32-32c0-17.67 14.33-32 32-32s32 14.33 32 32C352 273.7 337.7 288 320 288zM192 288c-17.67 0-32-14.33-32-32c0-17.67 14.33-32 32-32s32 14.33 32 32C224 273.7 209.7 288 192 288zM416 352c0 53.02-42.98 96-96 96H192c-53.02 0-96-42.98-96-96h-32c0 70.69 57.31 128 128 128h128c70.69 0 128-57.31 128-128H416zM280.6 65.38C296.8 61.21 313.1 57.65 329.4 54.67C313.1 40.85 292.8 32 272 32c-17.67 0-32 14.33-32 32C240 68.74 246 73.01 254.3 75.6C263.2 71.91 271.7 68.42 280.6 65.38zM240 96c0 17.67 14.33 32 32 32h16c17.67 0 32-14.33 32-32S305.7 64 288 64h-16C254.3 64 240 78.33 240 96zM256 128H288c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32h-32C238.3 64 224 78.33 224 96C224 113.7 238.3 128 256 128z"></path></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M480 224H32c-17.67 0-32 14.33-32 32s14.33 32 32 32h448c17.67 0 32-14.33 32-32S497.7 224 480 224zM320 288c-17.67 0-32-14.33-32-32c0-17.67 14.33-32 32-32s32 14.33 32 32C352 273.7 337.7 288 320 288zM192 288c-17.67 0-32-14.33-32-32c0-17.67 14.33-32 32-32s32 14.33 32 32C224 273.7 209.7 288 192 288zM416 352c0 53.02-42.98 96-96 96H192c-53.02 0-96-42.98-96-96h-32c0 70.69 57.31 128 128 128h128c70.69 0 128-57.31 128-128H416zM280.6 65.38C296.8 61.21 313.1 57.65 329.4 54.67C313.1 40.85 292.8 32 272 32c-17.67 0-32 14.33-32 32C240 68.74 246 73.01 254.3 75.6C263.2 71.91 271.7 68.42 280.6 65.38zM240 96c0 17.67 14.33 32 32 32h16c17.67 0 32-14.33 32-32S305.7 64 288 64h-16C254.3 64 240 78.33 240 96zM256 128H288c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32h-32C238.3 64 224 78.33 224 96C224 113.7 238.3 128 256 128z"></path></svg>');
+
+    mask-size: contain;
+    -webkit-mask-size: contain;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+    opacity: 0.8;
+}
+
+/* To keep the images below this row, we can make the grid span 2 columns */
+.inn-gallery {
+    grid-column: span 2;
+    margin-top: 50px;
+}
+
+.innovation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.inn-text h2 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    color: var(--gold);
+}
+
+.chef-features {
+    margin-top: 30px;
+}
+
+.c-feat {
+    margin-bottom: 15px;
+    padding-left: 15px;
+    border-left: 2px solid var(--gold);
+}
+
+.inn-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.gallery-item {
+    height: 350px;
+    background-size: cover;
+    border-radius: 4px;
+    filter: grayscale(30%);
+    transition: var(--transition);
+}
+
+.gallery-item:hover {
+    filter: grayscale(0%);
+}
+
+/* 11. REVIEWS SECTION */
+.reviews-section {
+    padding: 100px 10%;
+    text-align: center;
+    background: var(--white);
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin: 60px 0;
+}
+
+.review-card {
+    padding: 50px;
+    border: 1px solid var(--off-white);
+    font-style: italic;
+    background: var(--off-white);
+    position: relative;
+}
+
+.stars {
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.reviewer {
+    display: block;
+    margin-top: 25px;
+    font-weight: 800;
+    font-style: normal;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 12. ABOUT MODERN OVERRIDE */
+.about-modern {
+    padding: 100px 10%;
+    background: var(--white);
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    text-align: left;
+}
+
+.about-image {
+    flex: 1;
+    position: relative;
+}
+
+.about-image img {
+    width: 100%;
+    box-shadow: 20px 20px 0px var(--gold);
+    border-radius: 2px;
+}
+
+.experience-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: var(--navy);
+    color: white;
+    padding: 25px;
+    font-weight: 800;
+    box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.about-content {
+    flex: 1;
+}
+
+.feature-item {
+    margin: 18px 0;
+    font-weight: 600;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.feature-item i {
+    color: var(--gold);
+    font-size: 1.2rem;
+}
+
+/* 13. CONTACT & FORM ENGINE */
+.contact-section {
+    background: var(--navy);
+    color: white;
+    padding: 120px 10%;
+}
+
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 90px;
+}
+
+.contact-info h2 {
+    font-size: 3.8rem;
+    margin-bottom: 25px;
+    line-height: 1.1;
+}
+
+.info-list {
+    margin-top: 50px;
+}
+
+.info-item {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    color: var(--silver);
+    font-size: 1.1rem;
+}
+
+.info-item i {
+    color: var(--gold);
+}
+
+.luxury-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+/* --- AFRICAN POTJIE ICON ALIGNMENT --- */
+/* --- INNOVATION HEADER LAYOUT --- */
+.innovation-header-row {
+    display: flex;
+    justify-content: space-between;
+    /* Pushes text to left, pot to right */
+    align-items: center;
+    /* Keeps them level with each other */
+    width: 100%;
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(184, 155, 94, 0.2);
+    /* Subtle gold divider line */
+    padding-bottom: 15px;
+}
+
+.innovation-header-row h2 {
+    margin-bottom: 0;
+    /* Remove default margin to keep it level with the icon */
+    flex: 1;
+}
+
+/* --- INNOVATION MASTER COLUMN LAYOUT --- */
+.innovation-content-wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    /* Vertical center alignment */
+    gap: 40px;
+    width: 100%;
+}
+
+.inn-main-content {
+    flex: 1.5;
+    /* Takes up more space for the text */
+}
+
+.african-pot-column {
+    flex: 1;
+    /* The icon gets its own side-column */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-left: 1px solid rgba(184, 155, 94, 0.3);
+    /* Divider to make it look curated */
+    padding-left: 40px;
+}
+
+.african-pot-icon-large {
+    width: 150px;
+    /* Big, bold size */
+    height: 150px;
+    margin-top: 0;
+    background-color: var(--gold);
+
+    /* Using the potjie SVG mask */
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M480 224H32c-17.67 0-32 14.33-32 32s14.33 32 32 32h448c17.67 0 32-14.33 32-32S497.7 224 480 224zM320 288c-17.67 0-32-14.33-32-32c0-17.67 14.33-32 32-32s32 14.33 32 32C352 273.7 337.7 288 320 288zM192 288c-17.67 0-32-14.33-32-32c0-17.67 14.33-32 32-32s32 14.33 32 32C224 273.7 209.7 288 192 288zM416 352c0 53.02-42.98 96-96 96H192c-53.02 0-96-42.98-96-96h-32c0 70.69 57.31 128 128 128h128c70.69 0 128-57.31 128-128H416zM280.6 65.38C296.8 61.21 313.1 57.65 329.4 54.67C313.1 40.85 292.8 32 272 32c-17.67 0-32 14.33-32 32C240 68.74 246 73.01 254.3 75.6C263.2 71.91 271.7 68.42 280.6 65.38zM240 96c0 17.67 14.33 32 32 32h16c17.67 0 32-14.33 32-32S305.7 64 288 64h-16C254.3 64 240 78.33 240 96zM256 128H288c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32h-32C238.3 64 224 78.33 224 96C224 113.7 238.3 128 256 128z"></path></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M480 224H32c-17.67 0-32 14.33-32 32s14.33 32 32 32h448c17.67 0 32-14.33 32-32S497.7 224 480 224zM320 288c-17.67 0-32-14.33-32-32c0-17.67 14.33-32 32-32s32 14.33 32 32C352 273.7 337.7 288 320 288zM192 288c-17.67 0-32-14.33-32-32c0-17.67 14.33-32 32-32s32 14.33 32 32C224 273.7 209.7 288 192 288zM416 352c0 53.02-42.98 96-96 96H192c-53.02 0-96-42.98-96-96h-32c0 70.69 57.31 128 128 128h128c70.69 0 128-57.31 128-128H416zM280.6 65.38C296.8 61.21 313.1 57.65 329.4 54.67C313.1 40.85 292.8 32 272 32c-17.67 0-32 14.33-32 32C240 68.74 246 73.01 254.3 75.6C263.2 71.91 271.7 68.42 280.6 65.38zM240 96c0 17.67 14.33 32 32 32h16c17.67 0 32-14.33 32-32S305.7 64 288 64h-16C254.3 64 240 78.33 240 96zM256 128H288c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32h-32C238.3 64 224 78.33 224 96C224 113.7 238.3 128 256 128z"></path></svg>');
+
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    transition: var(--transition);
+}
+
+/* Luxury hover effect */
+.african-pot-column:hover .african-pot-icon-large {
+    transform: scale(1.1) rotate(5deg);
+    background-color: var(--gold-bright);
+}
+
+.african-pot-icon {
+    width: 50px;
+    height: 50px;
+    background-color: var(--gold);
+    /* Using the potjie SVG mask from before */
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M480 224H32c-17.67 0-32 14.33-32 32s14.33 32 32 32h448c17.67 0 32-14.33 32-32S497.7 224 480 224zM320 288c-17.67 0-32-14.33-32-32c0-17.67 14.33-32 32-32s32 14.33 32 32C352 273.7 337.7 288 320 288zM192 288c-17.67 0-32-14.33-32-32c0-17.67 14.33-32 32-32s32 14.33 32 32C224 273.7 209.7 288 192 288zM416 352c0 53.02-42.98 96-96 96H192c-53.02 0-96-42.98-96-96h-32c0 70.69 57.31 128 128 128h128c70.69 0 128-57.31 128-128H416zM280.6 65.38C296.8 61.21 313.1 57.65 329.4 54.67C313.1 40.85 292.8 32 272 32c-17.67 0-32 14.33-32 32C240 68.74 246 73.01 254.3 75.6C263.2 71.91 271.7 68.42 280.6 65.38zM240 96c0 17.67 14.33 32 32 32h16c17.67 0 32-14.33 32-32S305.7 64 288 64h-16C254.3 64 240 78.33 240 96zM256 128H288c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32h-32C238.3 64 224 78.33 224 96C224 113.7 238.3 128 256 128z"></path></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M480 224H32c-17.67 0-32 14.33-32 32s14.33 32 32 32h448c17.67 0 32-14.33 32-32S497.7 224 480 224zM320 288c-17.67 0-32-14.33-32-32c0-17.67 14.33-32 32-32s32 14.33 32 32C352 273.7 337.7 288 320 288zM192 288c-17.67 0-32-14.33-32-32c0-17.67 14.33-32 32-32s32 14.33 32 32C224 273.7 209.7 288 192 288zM416 352c0 53.02-42.98 96-96 96H192c-53.02 0-96-42.98-96-96h-32c0 70.69 57.31 128 128 128h128c70.69 0 128-57.31 128-128H416zM280.6 65.38C296.8 61.21 313.1 57.65 329.4 54.67C313.1 40.85 292.8 32 272 32c-17.67 0-32 14.33-32 32C240 68.74 246 73.01 254.3 75.6C263.2 71.91 271.7 68.42 280.6 65.38zM240 96c0 17.67 14.33 32 32 32h16c17.67 0 32-14.33 32-32S305.7 64 288 64h-16C254.3 64 240 78.33 240 96zM256 128H288c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32h-32C238.3 64 224 78.33 224 96C224 113.7 238.3 128 256 128z"></path></svg>');
+    mask-size: contain;
+    mask-repeat: no-repeat;
+}
+
+/* Ensure the text stays left-aligned while the icon goes right */
+.inn-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+input,
+select,
+textarea {
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+    transition: var(--transition);
+}
+
+.nav-logo-hanging {
+    height: 4px;
+    /* Adjust size to fit your design */
+    width: auto;
+    transition: filter 0.3s ease;
+    position: static;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--gold);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.submit-btn {
+    background: var(--gold);
+    color: white;
+    border: none;
+    padding: 22px;
+    font-weight: 800;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: var(--transition);
+}
+
+.submit-btn:hover {
+    background: var(--gold-bright);
+    transform: translateY(-3px);
+}
+
+/* 14. GRAND FOOTER & RESPONSIVE */
+.grand-footer {
+    background: var(--deep-charcoal);
+    color: white;
+    padding: 100px 10% 40px;
+}
+
+.lk-nav-cta {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* --- GLOBAL RESPONSIVE FIXES --- */
+@media (max-width: 768px) {
+
+    /* Prevent the Header from taking up half the screen */
+    .lk-navbar {
+        height: auto !important;
+        padding: 15px 5% !important;
+        flex-wrap: wrap;
+        /* Allows links to drop below logo if needed */
+    }
+
+    .lk-nav-menu {
+        width: 100%;
+        justify-content: center;
+        margin-top: 15px !important;
+        gap: 10px !important;
+    }
+
+    .lk-nav-menu li a {
+        font-size: 12px !important;
+        /* Smaller text for smaller screens */
+    }
+
+    .lk-nav-cta {
+        width: 100%;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .hero-container {
+        height: 60vh !important;
+        /* Shorter on mobile */
+        flex-direction: column;
+    }
+
+    /* Hide the side panels to focus on the logo */
+    .hero-panel {
+        display: none !important;
+    }
+
+    .hero-logo-center {
+        background: var(--navy) !important;
+        /* Dark background for premium feel */
+        width: 100%;
+        padding: 40px 0;
+    }
+
+    .main-logo-hero {
+        width: 180px !important;
+        /* Scale down the logo */
+    }
+
+    .hero-tagline-luxury {
+        font-size: 1.4rem !important;
+        letter-spacing: 5px !important;
+        white-space: normal !important;
+        /* Allow wrapping */
+        color: var(--gold) !important;
+    }
+
+    .info-grid,
+    .tier-container,
+    .footer-grid,
+    .reviews-grid,
+    .contact-wrapper,
+    .innovation-grid,
+    .sexy-menu-container {
+        grid-template-columns: 1fr !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 30px !important;
+    }
+
+    /* Fix the "Sexy Menu" card heights */
+    .sexy-menu-container {
+        padding: 0 5% !important;
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+
+        .lk-nav-menu {
+            gap: 15px !important;
+        }
+
+        .hero-container {
+            height: 70vh !important;
+            /* Slightly taller than mobile */
+        }
+
+        /* Give the center logo more room, shrink the side images slightly */
+        .hero-panel {
+            flex: 1 !important;
+        }
+
+        .hero-logo-center {
+            flex: 2 !important;
+        }
+
+        .hero-tagline-luxury {
+            font-size: 1.8rem !important;
+            letter-spacing: 8px !important;
+        }
+
+        .lk-nav-menu li a {
+            font-size: 14px !important;
+        }
+
+        /* 2-Column Layouts for better balance */
+        .info-grid,
+        .tier-container,
+        .footer-grid,
+        .reviews-grid,
+        .innovation-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 25px !important;
+            padding: 40px 5% !important;
+        }
+
+        /* Adjust the "Sexy Menu" for Tablet */
+        .sexy-menu-container {
+            grid-template-columns: repeat(2, 1fr) !important;
+        }
+
+        /* Prevent text from becoming too small */
+        h2 {
+            font-size: 2.4rem !important;
+        }
+    }
+
+    .menu-card,
+    .menu-card.tall,
+    .menu-card.wide {
+        grid-row: auto !important;
+        grid-column: auto !important;
+        height: 350px !important;
+        /* Consistent height for mobile */
+    }
+
+    /* Innovation Section Fix */
+    .innovation-content-wrapper {
+        flex-direction: column !important;
+    }
+
+    .african-pot-column {
+        border-left: none !important;
+        padding-left: 0 !important;
+        margin-top: 20px;
+    }
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 70px;
+}
+
+.footer-logo {
+    height: 70px;
+    width: auto;
+    /* Maintain aspect ratio */
+    margin-bottom: 25px;
+    display: block;
+    /* Ensures it respects margins */
+    margin-left: auto;
+    /* Backup centering method */
+    margin-right: auto;
+    /* Backup centering method */
+    filter: brightness(0) invert(1);
+}
+
+.footer-col h4 {
+    color: var(--gold);
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col a {
+    color: var(--silver);
+    text-decoration: none;
+    display: block;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 12px;
+    transition: var(--transition);
+}
+
+.footer-col a:hover {
+    color: var(--gold);
+    padding-left: 8px;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    /* This is the missing piece for horizontal centering */
+    width: 100%;
+    margin-top: 25px;
+}
+
+.footer-socials a {
+    color: white;
+    font-size: 1.4rem;
+    transition: var(--transition);
+}
+
+.footer-socials a:hover {
+    color: var(--gold);
+    transform: scale(1.2);
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 45px;
+    font-size: 0.85rem;
+    opacity: 0.5;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1200px) {
+
+    .contact-wrapper,
+    .innovation-grid {
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-panel {
+        display: none;
+    }
+
+    .hero-tagline-luxury {
+        color: #ffffff;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+}
+
+
+.gallery-grid {
+    display: block;
+    /* Let Isotope handle the grid */
+    margin: 0 auto;
+}
+
+.gallery-item {
+    width: 33.33%;
+    /* Max 3 per row */
+    padding: 10px;
+    float: left;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Different Sized Squares */
+.gallery-item.large {
+    width: 66.66%;
+    height: 400px;
+}
+
+.gallery-item.tall {
+    height: 500px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Menu Grid & Masonry */
+.luxury-menu-wrap {
+    padding: 80px 5%;
+    background: var(--off-white);
+}
+
+.sexy-menu-container {
+    width: 100%;
+}
+
+.menu-card {
+    width: 31%;
+    /* Default for 3 columns */
+    margin-bottom: 25px;
+    padding: 10px;
+    transition: var(--transition);
+}
+
+.menu-card.wide {
+    width: 64%;
+}
+
+/* Spans two columns */
+.menu-card.tall .menu-card-inner {
+    height: 600px;
+}
+
+.menu-card-inner {
+    position: relative;
+    height: 400px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.menu-image-bg {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.8s ease;
+}
+
+.menu-card:hover .menu-image-bg {
+    transform: scale(1.1);
+}
+
+.menu-content-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 30px;
+    background: linear-gradient(transparent, rgba(5, 11, 22, 0.95));
+    color: white;
+}
+
+.menu-cat {
+    color: var(--gold);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+/* Category Filter Bar */
+.category-filter-bar {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.filter-link {
+    background: none;
+    border: 1px solid var(--silver);
+    padding: 10px 25px;
+    margin: 5px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    transition: var(--transition);
+}
+
+.filter-link.active,
+.filter-link:hover {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+}
+
+/* Focus on logo center for mobile */
+.hero-logo-center {
+    flex: 1;
+    text-align: center;
+    z-index: 5;
+    padding: 0 20px;
+}
+
+.innovation-content-wrapper {
+    flex-direction: column-reverse;
+    text-align: center;
+}
+
+.african-pot-column {
+    border-left: none;
+    padding-left: 0;
+    margin-bottom: 20px;
+}
+
+.about-container,
+.contact-wrapper,
+.info-grid,
+.footer-grid,
+.tier-container,
+.physical-spot,
+.innovation-grid,
+.reviews-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+}
+
+.about-image img,
+.spot-image img {
+    box-shadow: 15px 15px 0 var(--gold);
+}
+
+.physical-spot {
+    flex-direction: column-reverse;
+}
+
+
+@media (min-width: 992px) {
+    .menu-card.wide {
+        grid-column: span 2;
+    }
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+    /* This is the magic line */
+    display: block;
+}
+
+/* Layout & Masonry */
+.luxury-menu-wrap {
+    padding: 80px 5%;
+    background: var(--off-white);
+}
+
+.sexy-menu-container {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.menu-card {
+    width: 32%;
+    margin-bottom: 20px;
+    padding: 10px;
+}
+
+.menu-card.wide {
+    width: 66%;
+}
+
+.menu-card.tall .menu-card-inner {
+    height: 620px;
+}
+
+.menu-card-inner {
+    position: relative;
+    height: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+/* Modals */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 11, 22, 0.9);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+}
+
+/* 1. Header & Nav Container */
+.lk-header {
+    background-color: var(--navy);
+    /* Or your preferred color */
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+}
+
+.lk-navbar {
+    display: flex;
+    justify-content: space-between;
+    /* Keeps logo left, menu center, button right */
+    align-items: center;
+    padding: 10px 50px;
+    background-color: #0d1b2a;
+    position: sticky;
+    top: 0;
+    /* Fixed height helps with alignment */
+}
+
+/* 2. Logo Logic (Fixes the "Missing" or "Squashed" look) */
+.lk-logo-container {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+    margin-left: 0;
+    padding-left: 10px;
+}
+
+.lk-logo-container::before,
+.lk-logo-container::after {
+    content: "" !important;
+    display: none !important;
+}
+
+.lk-main-logo {
+    height: 65px;
+    /* Adjust this to make your logo bigger/smaller */
+    width: auto;
+    /* Keeps the aspect ratio natural */
+    display: block;
+    object-fit: contain !important;
+    /* Prevents squashing */
+}
+
+/* 3. Navigation Links */
+.lk-nav-menu {
+    flex: 2;
+    /* Gives more room to the links so they don't hit the button */
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    /* Adjust this if links still feel too close */
+    margin: 0;
+    padding: 0;
+    /* Space between links */
+}
+
+.lk-nav-menu li a {
+    text-decoration: none;
+    color: var(--white);
+    /* Dark text */
+    font-weight: 500;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.lk-nav-menu li a:hover {
+    color: var(--silver);
+    /* Tries to use your gold variable */
+}
+
+.ik-nav-menu a.active {
+    color: var(--gold);
+}
+
+/* 4. CTA Button */
+.lk-cta-btn {
+    background-color: var(--gold, #B89B5E);
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.lk-cta-btn:hover {
+    background-color: #9a7d46;
+    transform: scale(1.05);
+}
+
+/* Mobile Fix: Simple stack if screen is too small */
+@media (max-width: 768px) {
+    .lk-navbar {
+        flex-direction: column;
+        height: auto;
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .lk-nav-menu {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

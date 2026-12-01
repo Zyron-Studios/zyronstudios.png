@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a student room">
+<defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0f5ff"/><stop offset="1" stop-color="#dbe3f0"/></linearGradient>
+<linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d86f3"/><stop offset="1" stop-color="#ffd2a8"/></linearGradient></defs>
+<rect width="1200" height="900" fill="url(#wall)"/><rect y="690" width="1200" height="210" fill="#c9d4ea"/><rect y="686" width="1200" height="8" fill="#b4c2e0"/>
+<rect x="720" y="130" width="360" height="330" rx="10" fill="#fff"/><rect x="738" y="148" width="324" height="294" rx="4" fill="url(#win)"/><path d="M900 148V442M738 295H1062" stroke="#fff" stroke-width="10"/>
+<circle cx="800" cy="360" r="30" fill="#fff1d6" opacity=".9"/>
+<rect x="90" y="470" width="470" height="230" rx="18" fill="#0b1f4b"/><rect x="90" y="450" width="470" height="70" rx="26" fill="#1c47b8"/><rect x="110" y="430" width="150" height="60" rx="22" fill="#fff"/><rect x="90" y="700" width="14" height="40" fill="#071433"/><rect x="546" y="700" width="14" height="40" fill="#071433"/>
+<rect x="650" y="560" width="400" height="22" rx="6" fill="#12306b"/><rect x="670" y="582" width="14" height="118" fill="#071433"/><rect x="1016" y="582" width="14" height="118" fill="#071433"/>
+<rect x="760" y="470" width="150" height="90" rx="8" fill="#071433"/><rect x="770" y="478" width="130" height="68" rx="4" fill="#3d71ee"/><rect x="822" y="560" width="26" height="8" fill="#071433"/>
+<path d="M980 560 L1010 470 L1040 470" stroke="#d9441f" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M1000 440 L1058 440 L1040 480 L1018 480Z" fill="#ffb58a"/>
+<rect x="1110" y="600" width="46" height="90" rx="6" fill="#0b1f4b"/><path d="M1133 600 C1100 560 1110 520 1133 500 C1156 520 1166 560 1133 600Z" fill="#2f9e6e"/></svg>

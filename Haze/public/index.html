@@ -1,0 +1,826 @@
+
+
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Haze</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0b0b;
+            color: #f3f4f6;
+        }
+
+        .bg-primary {
+            background-color: #1a1a1a;
+        }
+
+        .bg-secondary {
+            background-color: #262626;
+        }
+
+        .btn-purple {
+            background-color: #6d28d9;
+        }
+
+        .text-purple {
+            color: #6d28d9;
+        }
+
+        .input-field {
+            background-color: #0d0d0d;
+            border-color: #4a4a4a;
+            color: #f3f4f6;
+        }
+
+        .rounded-md {
+            border-radius: 0.375rem;
+        }
+
+        .rounded-lg {
+            border-radius: 0.5rem;
+        }
+
+        .rounded-xl {
+            border-radius: 0.75rem;
+        }
+
+        .rounded-full {
+            border-radius: 9999px;
+        }
+
+        /* iOS-style rounded corners for the entire app container */
+        .rounded-2xl {
+            border-radius: 1.5rem;
+        }
+
+        /* Menu Overlay Styling */
+        #menu-overlay {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+            #menu-overlay.active {
+                transform: translateX(0);
+            }
+
+        /* Custom scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1a1a1a;
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #4a4a4a;
+            border-radius: 10px;
+        }
+
+            .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+                background: #5a5a5a;
+            }
+
+
+        /* Back to top button */
+        #back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: none;
+            z-index: 50;
+        }
+
+
+        /* Loading screen fade */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11,11,11,0.95);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+            opacity: 1;
+            visibility: visible;
+        }
+
+            #loading-screen.hidden {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-0">
+    <div class="w-full max-w-4xl min-h-screen flex flex-col bg-secondary rounded-2xl md:my-8 md:p-6 shadow-2xl overflow-hidden" id="app">
+        <header class="fixed top-0 left-0 right-0 z-50 bg-primary shadow-lg p-4 md:p-6 flex items-center justify-between">
+            <div class="flex items-center">
+                <button class="text-white focus:outline-none" id="menu-btn">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                        <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                    </svg>
+                </button>
+                <a class="ml-2" href="#">
+                    <img alt="Haze Gaming" class="h-20" src="/images/hazegaming.png" />
+                </a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center space-x-4 text-sm md:text-base" id="auth-controls">
+                    <button class="text-white relative focus:outline-none" id="inbox-btn">
+                        <i class="fas fa-envelope text-xl"></i>
+                        <span class="hidden absolute -top-2 -right-2 bg-purple-600 text-xs rounded-full px-1" id="inbox-unread">0</span>
+                    </button>
+                    <button class="rounded-md px-3 py-1 font-semibold text-white bg-secondary transition-transform transform hover:scale-105" id="signup-btn">Sign Up</button>
+                    <button class="rounded-md px-3 py-1 font-semibold text-white btn-purple transition-transform transform hover:scale-105" id="login-btn">Log In</button>
+                </div>
+                <div class="items-center space-x-4 text-sm md:text-base hidden" id="logged-in-controls">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-purple font-semibold" id="wallet-balance">0</span>
+                        <span class="text-gray-400">Credits</span>
+                    </div>
+                    <button class="rounded-md px-3 py-1 text-xs font-semibold text-white btn-purple transition-transform transform hover:scale-105" id="deposit-btn">Deposit</button>
+                </div>
+            </div>
+        </header>
+        <!-- Menu Overlay -->
+        <div class="fixed top-0 left-0 w-full md:w-1/2 min-h-screen bg-primary z-50 flex flex-col p-8 md:p-12" id="menu-overlay">
+            <button class="self-start text-white focus:outline-none mb-8" id="close-menu-btn">
+                <svg class="h-8 w-8" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                    <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                </svg>
+            </button>
+            <nav class="flex flex-col space-y-4 text-xl font-semibold text-gray-200">
+                <button class="block w-full text-left py-4 rounded-lg hover:bg-secondary transition-colors px-4" id="edit-profile-btn">Edit Profile</button>
+                <button class="block w-full text-left py-4 rounded-lg hover:bg-secondary transition-colors px-4" id="view-transactions-btn">View Transactions</button>
+                <button class="block w-full text-left py-4 rounded-lg hover:bg-secondary transition-colors px-4" id="view-match-history-btn">Match History</button>
+                <button class="block w-full text-left py-4 rounded-lg hover:bg-secondary transition-colors px-4" id="withdraw-funds-btn">Withdraw Funds</button>
+                <button class="block w-full text-left py-4 rounded-lg hover:bg-secondary transition-colors px-4" id="faq-btn">FAQ</button>
+                <button class="block w-full text-left py-4 rounded-lg hover:bg-secondary transition-colors px-4" id="contact-btn">Contact Us</button>
+            </nav>
+        </div>
+        <!-- Main Content Area -->
+        <main class="flex-grow p-4 md:p-6 pt-24 md:pt-28">
+            <div id="homepage-screen">
+                <section class="hero-bg bg-cover bg-center rounded-xl overflow-hidden shadow-2xl mb-8 md:mb-12 flex items-center justify-center text-center p-8 md:p-20 relative">
+                    <div class="absolute inset-0 bg-black opacity-50"></div>
+                    <div class="relative z-10">
+                        <h1 class="text-3xl md:text-5xl font-bold mb-4">Prove Yourself!</h1>
+                        <p class="text-sm md:text-xl text-gray-300 max-w-2xl mx-auto mb-6">Explore a universe of competitive games, challenging opponents and exclusive content. The next challenge is waiting for you, Defend your honour..</p>
+                        <button class="inline-block btn-purple text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-purple-700 transition-colors" id="start-adventure-btn">Bring it on</button>
+                    </div>
+                </section>
+                <section class="mb-8 md:mb-12">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-6 text-center">Featured Games</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="card-bg rounded-xl overflow-hidden shadow-xl">
+                            <img alt="EAFC 25" class="w-full h-auto" src="/images/fifac.jfif" />
+                            <div class="p-6">
+                                <h3 class="text-xl font-semibold mb-2">EAFC 25</h3>
+                                <p class="text-gray-400 text-sm mb-4">A game designed to be a comprehensive and authentic football experience, catering to both casual and dedicated fans of the sport.</p>
+                                <a class="btn-purple text-white text-sm font-semibold py-2 px-4 rounded-md hover:bg-purple-700 transition-colors" href="#">Play Now</a>
+                            </div>
+                        </div>
+                        <div class="card-bg rounded-xl overflow-hidden shadow-xl">
+                            <img alt="Game 2" class="w-full h-auto" src="/images/fotnite.jfif" />
+                            <div class="p-6">
+                                <h3 class="text-xl font-semibold mb-2">Fortnite</h3>
+                                <p class="text-gray-400 text-sm mb-4">Fortnite is a fast-paced, competitive battle royale where building, shooting, and skillful 1v1 duels determine who claims the intense victory royale.</p>
+                                <a class="btn-purple text-white text-sm font-semibold py-2 px-4 rounded-md hover:bg-purple-700 transition-colors" href="#">Play Now</a>
+                            </div>
+                        </div>
+                        <div class="card-bg rounded-xl overflow-hidden shadow-xl">
+                            <img alt="Game 3" class="w-full h-auto" src="/images/codm.jfif" />
+                            <div class="p-6">
+                                <h3 class="text-xl font-semibold mb-2">Call of Duty: Mobile</h3>
+                                <p class="text-gray-400 text-sm mb-4">Challenge yourself in a global 1v1 showdown, proving your skills in a high-stakes duel..</p>
+                                <a class="btn-purple text-white text-sm font-semibold py-2 px-4 rounded-md hover:bg-purple-700 transition-colors" href="#">Play Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="mb-8 md:mb-12">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-6 text-center">Meet the Characters</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="card-bg rounded-xl overflow-hidden shadow-xl text-center p-4">
+                            <img alt="Character 1" class="w-24 h-24 rounded-full mx-auto mb-4" src="/images/subz.jfif" />
+                            <h3 class="text-lg font-semibold mb-1">Sub-Zero</h3>
+                            <p class="text-gray-400 text-sm">Mortal Combat</p>
+                        </div>
+                        <div class="card-bg rounded-xl overflow-hidden shadow-xl text-center p-4">
+                            <img alt="Character 2" class="w-24 h-24 rounded-full mx-auto mb-4" src="/images/pawn.jfif" />
+                            <h3 class="text-lg font-semibold mb-1">Pawn</h3>
+                            <p class="text-gray-400 text-sm">Chess</p>
+                        </div>
+                        <div class="card-bg rounded-xl overflow-hidden shadow-xl text-center p-4">
+                            <img alt="Character 3" class="w-24 h-24 rounded-full mx-auto mb-4" src="/images/ironclad.jfif" />
+                            <h3 class="text-lg font-semibold mb-1">Ironclad</h3>
+                            <p class="text-gray-400 text-sm">Shadow Fight 4</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <div class="hidden h-full flex flex-col md:grid md:grid-cols-3 gap-4" id="main-app-screen">
+                <div class="flex-grow w-full md:w-2/3 flex flex-col">
+                    <p class="text-xs text-gray-500 mb-4 text-center md:text-left">Your User ID: <span class="font-mono text-gray-400 break-all" id="user-id-display"></span></p>
+                    <div class="flex flex-col w-full min-h-[50vh] justify-center items-center p-0" id="platform-selection-screen">
+                        <h2 class="text-2xl font-semibold mb-6 text-center">Select a Platform</h2>
+                        <div class="flex flex-col w-full gap-4">
+                            <button class="platform-tile bg-primary p-4 py-6 hover:ring-2 ring-purple-600 transition-all duration-300 flex flex-col items-center space-y-2 rounded-xl" data-crossplay="pc" data-platform="console">
+                                <h3 class="text-3xl font-bold">Console</h3>
+                                <div class="flex items-center justify-center space-x-2 text-xl text-purple">
+                                    <i class="fab fa-playstation"></i>
+                                    <i class="fab fa-xbox"></i>
+                                    <i class="fas fa-desktop"></i>
+                                </div>
+
+
+                            </button>
+                            <button class="platform-tile bg-primary p-4 py-6 hover:ring-2 ring-purple-600 transition-all duration-300 flex flex-col items-center space-y-2 rounded-xl" data-platform="pc">
+                                <h3 class="text-3xl font-bold">PC</h3>
+                                <div class="flex items-center justify-center space-x-2 text-xl text-purple">
+                                    <i class="fas fa-desktop"></i>
+                                </div>
+                            </button>
+                            <button class="platform-tile bg-primary p-4 py-6 hover:ring-2 ring-purple-600 transition-all duration-300 flex flex-col items-center space-y-2 rounded-xl" data-platform="mobile">
+                                <h3 class="text-3xl font-bold">Mobile</h3>
+                                <div class="flex items-center justify-center space-x-2 text-xl text-purple">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                            </button>
+                            <!-- All Open Challenges (global, shown only on Platforms page) -->
+                            <div class="mt-8 w-full" id="all-challenges-section">
+                                <h3 class="text-xl font-semibold mb-4 border-b border-gray-700 pb-2">All Open Challenges</h3>
+                                <div id="all-challenges-list" class="space-y-4">
+                                    <p class="text-gray-500 text-sm text-center">No open challenges right now.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden" id="game-selection-screen">
+                        <button class="text-purple mb-4 font-semibold hover:underline transition-colors" id="back-to-platforms-btn">← Back to Platforms</button>
+                        <h2 class="text-2xl font-semibold mb-6 text-center md:text-left">Select a Game</h2>
+                        <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="game-cards-container">
+                        </div>
+                    </div>
+                    <div class="hidden" id="game-lobby-screen">
+                        <button class="text-purple mb-4 font-semibold hover:underline transition-colors" id="back-to-games-btn">← Back to Games</button>
+                        <h2 class="text-2xl font-semibold mb-4 capitalize text-center md:text-left"><span id="game-lobby-title"></span> Lobby</h2>
+                        <div class="flex flex-col md:flex-row md:space-x-4 mb-6">
+                            <div class="mt-4 md:mt-0 flex-grow">
+                                <label class="block text-sm font-medium mb-1" for="wager-amount">Wager (Credits)</label>
+                                <input class="w-full rounded-md px-4 py-2 input-field border border-gray-700 focus:ring focus:ring-purple-600 focus:ring-opacity-50" id="wager-amount" min="10" type="number" value="50" />
+                            </div>
+                            <button class="w-full md:w-auto mt-4 rounded-md px-6 py-2 font-semibold text-white btn-purple hover:opacity-90 transition-opacity" id="create-challenge-btn">Create Challenge</button>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4 border-b border-gray-700 pb-2">Open Challenges</h3>
+
+                    </div>
+                    <div class="hidden" id="challenge-screen">
+                        <button class="text-purple mb-4 font-semibold hover:underline transition-colors" id="back-to-lobby-btn">← Back to Lobby</button>
+                        <h2 class="text-2xl font-semibold mb-2" id="challenge-title"></h2>
+                        <p class="text-sm text-gray-400 mb-6" id="challenge-description"></p>
+                        <div class="space-y-4 mb-6 bg-primary p-4 rounded-xl">
+                            <h3 class="text-xl font-semibold border-b border-gray-700 pb-2">Match Chat</h3>
+                            <div class="h-64 overflow-y-auto bg-black rounded-xl p-4 custom-scrollbar" id="chat-container">
+                            </div>
+                            <div class="flex space-x-2">
+                                <input class="flex-1 rounded-full px-4 py-2 input-field border border-gray-700 focus:ring focus:ring-purple-600 focus:ring-opacity-50" id="chat-input" placeholder="Type a message..." type="text" />
+                                <button class="rounded-full px-4 py-2 font-semibold text-white btn-purple hover:opacity-90 transition-opacity" id="send-chat-btn">Send</button>
+                            </div>
+                        </div>
+                        <div class="space-y-4 bg-primary p-4 rounded-xl">
+                            <h3 class="text-xl font-semibold border-b border-gray-700 pb-2">Report Match Outcome</h3>
+                            <div class="flex flex-col md:flex-row md:space-x-4 space-y-4 md:space-y-0">
+                                <div class="flex-1">
+                                    <label class="block text-sm font-medium mb-1" for="proof-upload">Upload Proof (Screenshot)</label>
+                                    <input class="w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-gray-700 file:text-white hover:file:bg-gray-600" id="proof-upload" type="file" />
+                                </div>
+                                <div class="flex-1 flex space-x-2">
+                                    <button class="flex-1 rounded-md py-3 font-semibold text-white btn-purple hover:opacity-90 transition-opacity" id="report-win-btn">I Won</button>
+                                    <button class="flex-1 rounded-md py-3 font-semibold text-white bg-gray-700 hover:opacity-90 transition-opacity" id="report-loss-btn">I Lost</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden" id="match-history-screen">
+                        <button class="text-purple mb-4 font-semibold hover:underline transition-colors" id="back-from-history-btn">← Back</button>
+                        <h2 class="text-2xl font-semibold mb-6 text-center md:text-left">Your Match History</h2>
+                        <div class="space-y-4" id="match-history-list">
+                            <p class="text-gray-500 text-center">No matches played yet.</p>
+                        </div>
+                    </div>
+
+                    <div class="hidden" id="transactions-screen">
+                        <button class="text-purple mb-4 font-semibold hover:underline transition-colors" id="back-from-transactions-btn">← Back to Main</button>
+                        <h2 class="text-2xl font-semibold mb-6 text-center md:text-left">Transactions</h2>
+                        <div class="bg-primary p-6 rounded-xl space-y-4">
+                            <p class="text-sm text-gray-400 text-center">No transactions to show in this demo.</p>
+                        </div>
+                    </div>
+
+                    <div class="hidden" id="faq-screen">
+                        <button class="text-purple mb-4 font-semibold hover:underline transition-colors" id="back-from-faq-btn">← Back to Main</button>
+                        <h2 class="text-2xl font-semibold mb-6 text-center md:text-left">Frequently Asked Questions</h2>
+                        <div class="space-y-6">
+                            <div class="bg-primary p-4 rounded-xl">
+                                <h3 class="text-lg font-semibold mb-2">How do I start a challenge?</h3>
+                                <p class="text-sm text-gray-400">First, select a platform and a game. Then, you can either create your own challenge by setting a wager or accept an open challenge from another player.</p>
+                            </div>
+                            <div class="bg-primary p-4 rounded-xl">
+                                <h3 class="text-lg font-semibold mb-2">How are matches verified?</h3>
+                                <p class="text-sm text-gray-400">After a match, both players report the outcome (win/loss). If both reports match, the winner is automatically credited. If there's a conflict, the match enters a dispute phase where you can upload proof (like a screenshot) for review by our team.</p>
+                            </div>
+                            <div class="bg-primary p-4 rounded-xl">
+                                <h3 class="text-lg font-semibold mb-2">What happens in a dispute?</h3>
+                                <p class="text-sm text-gray-400">When a match is disputed, your wager is held securely until a moderator reviews the evidence you provide. A decision is made based on the submitted proof to ensure a fair outcome.</p>
+                            </div>
+                            <div class="bg-primary p-4 rounded-xl">
+                                <h3 class="text-lg font-semibold mb-2">How can I deposit or withdraw credits?</h3>
+                                <p class="text-sm text-gray-400">You can add credits by clicking the 'Deposit' button at the top of the screen. For this demo, this action adds 1000 credits. In a real application, this would be a secure payment gateway. To withdraw, use the 'Withdraw Funds' option in the main menu.</p>
+                            </div>
+                            <div class="bg-primary p-4 rounded-xl">
+                                <h3 class="text-lg font-semibold mb-2">How long does it take to get a response for a dispute?</h3>
+                                <p class="text-sm text-gray-400">Our dispute resolution team works hard to review all cases as quickly as possible. You can expect a decision within 24 hours.</p>
+                            </div>
+                            <div class="bg-primary p-4 rounded-xl">
+                                <h3 class="text-lg font-semibold mb-2">Can I play against my friends?</h3>
+                                <p class="text-sm text-gray-400">Yes! You can search for your friends' User IDs and send them a private challenge. We will add friend lists in a future update.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden" id="contact-screen">
+                        <button class="text-purple mb-4 font-semibold hover:underline transition-colors" id="back-from-contact-btn">← Back to Main</button>
+                        <h2 class="text-2xl font-semibold mb-6 text-center md:text-left">Contact Us</h2>
+                        <div class="bg-primary p-6 rounded-xl space-y-4">
+                            <p class="text-sm text-gray-400 text-center">Have a question or need support? Fill out the form below and we'll get back to you as soon as possible.</p>
+                            <form class="space-y-4" id="contact-form">
+                                <div>
+                                    <label class="block text-sm font-medium mb-1" for="contact-name">Your Name</label>
+                                    <input class="w-full rounded-md px-4 py-2 input-field border border-gray-700 focus:ring focus:ring-purple-600 focus:ring-opacity-50" id="contact-name" required="" type="text" />
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1" for="contact-email">Your Email</label>
+                                    <input class="w-full rounded-md px-4 py-2 input-field border border-gray-700 focus:ring focus:ring-purple-600 focus:ring-opacity-50" id="contact-email" required="" type="email" />
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1" for="contact-message">Message</label>
+                                    <textarea class="w-full rounded-md px-4 py-2 input-field border border-gray-700 focus:ring focus:ring-purple-600 focus:ring-opacity-50" id="contact-message" required="" rows="4"></textarea>
+                                </div>
+                                <button class="w-full rounded-md py-3 font-semibold text-white btn-purple hover:opacity-90 transition-opacity" type="submit">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="hidden" id="edit-profile-screen">
+                        <button class="text-purple mb-4 font-semibold hover:underline transition-colors" id="back-from-profile-edit-btn">← Back to Main</button>
+                        <h2 class="text-2xl font-semibold mb-6 text-center md:text-left">Edit Your Profile</h2>
+                        <div class="bg-primary p-6 rounded-xl space-y-4">
+                            <p class="text-sm text-gray-400">Update your in-game details below.</p>
+                            <form class="space-y-4" id="edit-profile-form">
+                                <div>
+                                    <label class="block text-sm font-medium mb-1" for="profile-display-name">Display Name</label>
+                                    <input class="w-full rounded-md px-4 py-2 input-field border border-gray-700 focus:ring focus:ring-purple-600 focus:ring-opacity-50" id="profile-display-name" required="" type="text" />
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1" for="profile-psn-id">In-game ID / Gamertag</label>
+                                    <input class="w-full rounded-md px-4 py-2 input-field border border-gray-700 focus:ring focus:ring-purple-600 focus:ring-opacity-50" id="profile-psn-id" required="" type="text" />
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1" for="profile-xbox-gamertag">Xbox Gamertag</label>
+                                    <input class="w-full rounded-md px-4 py-2 input-field border border-gray-700 focus:ring focus:ring-purple-600 focus:ring-opacity-50" id="profile-xbox-gamertag" type="text" />
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1" for="profile-nintendo-id">Nintendo ID</label>
+                                    <input class="w-full rounded-md px-4 py-2 input-field border border-gray-700 focus:ring focus:ring-purple-600 focus:ring-ring-purple-600 focus:ring-opacity-50" id="profile-nintendo-id" type="text" />
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1" for="profile-steam-id">Steam ID</label>
+                                    <input class="w-full rounded-md px-4 py-2 input-field border border-gray-700 focus:ring focus:ring-purple-600 focus:ring-opacity-50" id="profile-steam-id" type="text" />
+                                </div>
+                                <button class="w-full rounded-md py-3 font-semibold text-white btn-purple hover:opacity-90 transition-opacity" type="submit">Update Profile</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="hidden" id="withdraw-funds-screen">
+                        <button class="text-purple mb-4 font-semibold hover:underline transition-colors" id="back-from-withdraw-btn">← Back to Main</button>
+                        <h2 class="text-2xl font-semibold mb-6 text-center md:text-left">Withdraw Funds</h2>
+                        <div class="bg-primary p-6 rounded-xl space-y-4">
+                            <p class="text-sm text-gray-400 text-center">Withdraw flow not implemented in demo.</p>
+                        </div>
+                    </div>
+
+                    <div class="fixed top-0 right-0 w-full md:w-1/3 min-h-screen bg-primary z-50 flex flex-col p-8 md:p-12 transform translate-x-full transition-transform duration-300" id="live-feed">
+                        <div class="flex items-center justify-between mb-8">
+                            <h2 class="text-2xl font-semibold">Live Feed</h2>
+                            <button class="text-white focus:outline-none" id="close-live-feed-btn">
+                                <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="flex-grow overflow-y-auto space-y-4 custom-scrollbar" id="live-feed-challenges">
+                            <p class="text-center text-gray-500 text-sm mt-8">No live challenges yet.</p>
+                        </div>
+                    </div>
+                </div>
+                <aside class="w-full md:w-1/3 md:block hidden md:col-span-1 p-6 bg-primary rounded-xl h-full flex flex-col space-y-6">
+                    <div class="flex-grow">
+                        <h3 class="text-xl font-semibold mb-4 border-b border-gray-700 pb-2">Open Challenges</h3>
+
+                    </div>
+                </aside>
+            </div>
+        </main>
+        <footer class="bg-primary text-gray-400 text-center p-4">
+            <p>© 2024 Haze. All Rights Reserved.</p>
+            <p> </p>
+            <p> </p>
+            <p> </p>
+            <p> </p>
+        </footer>
+    </div>
+
+    <!-- Inbox Slide-Over -->
+    <div class="fixed top-0 right-0 w-full md:w-96 h-full bg-primary shadow-2xl transform translate-x-full transition-transform duration-300 z-50 flex flex-col" id="inbox-panel">
+        <div class="flex items-center justify-between p-4 border-b border-gray-700">
+            <h3 class="text-lg font-semibold">Inbox</h3>
+            <button class="text-gray-400 hover:text-white" id="close-inbox-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-4 space-y-2 custom-scrollbar" id="inbox-list">
+            <p class="text-gray-500 text-sm text-center">Your inbox is empty.</p>
+        </div>
+        <div class="p-4 border-t border-gray-700">
+            <input class="w-full rounded-full px-4 py-2 input-field border border-gray-700 focus:ring focus:ring-purple-600 focus:ring-opacity-50" id="inbox-message-input" placeholder="Type a message..." type="text" />
+        </div>
+    </div>
+    <button class="btn-purple text-white p-3 rounded-full shadow-lg hover:bg-purple-700 transition" id="back-to-top"><i class="fas fa-arrow-up"></i></button>
+
+    <script type="module">
+        document.addEventListener('DOMContentLoaded', () => {
+            const qs = sel => document.querySelector(sel);
+            const qsa = sel => Array.from(document.querySelectorAll(sel));
+
+            // Screens
+            const homepageScreen = qs('#homepage-screen');
+            const mainAppScreen = qs('#main-app-screen');
+            const platformSelectionScreen = qs('#platform-selection-screen');
+            const gameSelectionScreen = qs('#game-selection-screen');
+            const gameLobbyScreen = qs('#game-lobby-screen');
+            const challengeScreen = qs('#challenge-screen');
+            const matchHistoryScreen = qs('#match-history-screen');
+            const faqScreen = qs('#faq-screen');
+            const contactScreen = qs('#contact-screen');
+            const editProfileScreen = qs('#edit-profile-screen');
+            const transactionsScreen = qs('#transactions-screen');
+            const withdrawFundsScreen = qs('#withdraw-funds-screen');
+
+            // Controls
+            const menuBtn = qs('#menu-btn');
+            const menuOverlay = qs('#menu-overlay');
+            const closeMenuBtn = qs('#close-menu-btn');
+            const inboxBtn = qs('#inbox-btn');
+            const inboxPanel = qs('#inbox-panel');
+            const closeInboxBtn = qs('#close-inbox-btn');
+            const startAdventureBtn = qs('#start-adventure-btn');
+            const platformTiles = qsa('.platform-tile');
+            const backToPlatformsBtn = qs('#back-to-platforms-btn');
+            const backToGamesBtn = qs('#back-to-games-btn');
+            const backToLobbyBtn = qs('#back-to-lobby-btn');
+            const backFromHistoryBtn = qs('#back-from-history-btn');
+            const backFromFaqBtn = qs('#back-from-faq-btn');
+            const backFromContactBtn = qs('#back-from-contact-btn');
+            const backFromProfileEditBtn = qs('#back-from-profile-edit-btn');
+            const depositBtn = qs('#deposit-btn');
+            const signupBtn = qs('#signup-btn');
+            const loginBtn = qs('#login-btn');
+            const closeSignupModalBtn = qs('#close-signup-modal');
+            const signupModal = qs('#signup-modal');
+            const gameCardsContainer = qs('#game-cards-container');
+            const walletBalanceEl = qs('#wallet-balance');
+            const inboxList = qs('#inbox-list');
+
+
+            // ---------- Global challenges system (shared, shown only on Platforms page) ----------
+            const allChallenges = []; // {id, gameName, platform, wager, host, createdAt}
+
+            function formatCurrency(num) {
+                return Math.round(num).toLocaleString();
+            }
+
+            function renderAllChallenges() {
+                const container = document.getElementById('all-challenges-list');
+                if (!container) return;
+                container.innerHTML = '';
+                if (allChallenges.length === 0) {
+                    container.innerHTML = '<p class="text-gray-500 text-sm text-center">No open challenges right now.</p>';
+                    return;
+                }
+                allChallenges.slice().reverse().forEach(ch => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-primary p-4 rounded-xl shadow-md flex items-center justify-between';
+                    card.innerHTML = `
+                                <div>
+                                    <div class="text-sm text-gray-400 mb-1">${new Date(ch.createdAt).toLocaleString()}</div>
+                                    <div class="font-semibold text-lg">${ch.gameName} <span class="ml-2 text-xs px-2 py-1 rounded-full bg-purple-800 text-white">${ch.platform}</span></div>
+                                    <div class="text-sm text-gray-400">Wager: <span class="text-white font-medium">${formatCurrency(ch.wager)} Credits</span></div>
+                                    <div class="text-sm text-gray-400">Host: <span class="text-white font-medium">${ch.host}</span></div>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                    <button class="join-challenge-btn rounded-md px-4 py-2 font-semibold text-white btn-purple">Join</button>
+                                </div>
+                            `;
+                    // attach join handler
+                    card.querySelector('.join-challenge-btn').addEventListener('click', () => {
+                        // for demo: accept challenge and remove it
+                        if (confirm('Join this challenge?')) {
+                            // simulate join: remove challenge and notify
+                            const idx = allChallenges.findIndex(x => x.id === ch.id);
+                            if (idx !== -1) {
+                                allChallenges.splice(idx, 1);
+                                renderAllChallenges();
+                                alert('You joined the challenge. (Demo)');
+                            }
+                        }
+                    });
+                    container.appendChild(card);
+                });
+            }
+
+            function addChallenge({ gameName, platform, wager, host }) {
+                const id = 'c_' + Math.random().toString(36).slice(2, 9);
+                allChallenges.push({ id, gameName, platform, wager: Number(wager) || 0, host: host || 'Anonymous', createdAt: Date.now() });
+                renderAllChallenges();
+            }
+            // render on load
+            document.addEventListener('DOMContentLoaded', () => renderAllChallenges());
+            // ------------------------------------------------------------------------------------
+            // Minimal games mapping for UI demo (keeps site interactive)
+            const games = {
+                'console': [
+                    { name: 'EAFC 25', slug: 'eafc25', description: 'Soccer Simulation', image: '/images/eafc25.jfif' },
+                    { name: 'Fortnite', slug: 'fortnite', description: 'Battle Royale', image: '/images/fotnite.jfif' },
+                    { name: 'Call of Duty', slug: 'call-of-duty', description: 'FPS', image: '/images/cod.jfif' },
+                    { name: 'e-Football', slug: 'e-football', description: 'Soccer Simulation', image: '/images/efootball.jfif' },
+                    { name: 'Madden 25', slug: 'madden', description: 'Football Simulation', image: '/images/maden.jfif' },
+                    { name: 'Mortal Combat X', slug: 'mortal-combat', description: 'Arcade Fighter', image: '/images/mbx.jfif' },
+                    { name: 'NBA 2K25', slug: 'nba', description: 'Baketball Simulation', image: '/images/nba.jfif' },
+                    { name: 'Rocket League', slug: 'rocket-league', description: 'Motor sport', image: '/images/rl.jfif' }
+
+                ],
+                'pc': [
+                    { name: 'Valorant', slug: 'valorant', description: 'Tactical Shooter', image: '/images/valorant.jfif' },
+                    { name: 'CS-GO 2', slug: 'cs2', description: 'Tactical Shooter', image: '/images/csgo.jfif' },
+                    { name: 'Dota 2', slug: 'dota2', description: 'MOBA', image: '/images/dota2.jfif' },
+                    { name: 'Starcraft 2', slug: 'starcraft', description: 'Strategy', image: '/images/starcraft.jfif' },
+                    { name: 'League of Legends', slug: 'LOL', description: 'FPS', image: '/images/lol.jfif' },
+                    { name: 'Chess', slug: 'chess', description: 'Strategy', image: '/images/chess.jfif' },
+                    { name: 'Heartstone', slug: 'heartstone', description: 'MMO RPG', image: '/images/heart.jfif' },
+                    { name: '8 Ball Pool', slug: '8ball', description: 'Pool', image: '/images/8ball.jfif' }
+                ],
+                'mobile': [
+                    { name: 'Call of Duty: Mobile', slug: 'codm', description: 'Mobile FPS', image: '/images/codm.jfif' },
+                    { name: 'Shadow Fight 3', slug: 'shadow fight', description: 'Arcade Fighter', image: '/images/shadowfight.jfif' },
+                    { name: 'Clash Royale', slug: 'clash-royale', description: 'Strategy', image: '/images/clash.jfif' },
+                    { name: 'UNO', slug: 'uno', description: 'Cards', image: '/images/uno.jfif' },
+                    { name: 'e-Football', slug: 'e-football', description: 'Soccer Simulation', image: '/images/efootball.jfif' },
+                    { name: 'Pongify', slug: 'pongyify', description: 'Ping-Pong', image: '/images/pong.jfif' },
+                    { name: 'DLS 25', slug: 'dreamleague', description: 'Soccer Simulation', image: '/images/dls.jfif' },
+                    { name: 'Heartstone', slug: 'heartstone', description: 'MMO RPG', image: '/images/heart.jfif' }
+
+                ]
+            };
+
+            let activePlatforms = [];
+            let selectedGame = null;
+
+            // Utility: show a single view among the app screens
+            function showView(viewId) {
+                const screens = [
+                    platformSelectionScreen, gameSelectionScreen, gameLobbyScreen,
+                    challengeScreen, matchHistoryScreen, faqScreen, contactScreen,
+                    editProfileScreen, transactionsScreen, withdrawFundsScreen
+                ];
+                screens.forEach(s => s && s.classList.add('hidden'));
+                const view = document.getElementById(viewId);
+                if (view) view.classList.remove('hidden');
+            }
+
+            // Core navigation
+            function navigateToMainApp() {
+                homepageScreen && homepageScreen.classList.add('hidden');
+                mainAppScreen && mainAppScreen.classList.remove('hidden');
+                platformSelectionScreen && platformSelectionScreen.classList.remove('hidden');
+            }
+
+            // Attach start button
+            startAdventureBtn && startAdventureBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                navigateToMainApp();
+            });
+
+            // Attach play-now buttons in featured games (robust selector: text "Play Now")
+            const playNowButtons = Array.from(document.querySelectorAll('.btn-purple')).filter(b => /play/i.test(b.innerText || b.textContent));
+            playNowButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    navigateToMainApp();
+                });
+            });
+
+            // Menu toggle
+            menuBtn && menuBtn.addEventListener('click', () => {
+                menuOverlay && menuOverlay.classList.toggle('active');
+            });
+            closeMenuBtn && closeMenuBtn.addEventListener('click', () => {
+                menuOverlay && menuOverlay.classList.remove('active');
+            });
+            // Menu items navigation mapping
+            const mapMenuToView = (btnId, viewId) => {
+                const btn = qs('#' + btnId);
+                if (btn) btn.addEventListener('click', () => {
+                    menuOverlay && menuOverlay.classList.remove('active');
+                    showView(viewId);
+                });
+            };
+            mapMenuToView('edit-profile-btn', 'edit-profile-screen');
+            mapMenuToView('view-match-history-btn', 'match-history-screen');
+            mapMenuToView('faq-btn', 'faq-screen');
+            mapMenuToView('contact-btn', 'contact-screen');
+            // If these views exist elsewhere, mapping will hide menu and show them
+            mapMenuToView('view-transactions-btn', 'transactions-screen');
+            mapMenuToView('withdraw-funds-btn', 'withdraw-funds-screen');
+
+
+            // Inbox panel
+            inboxBtn && inboxBtn.addEventListener('click', () => {
+                if (!inboxPanel) return;
+                // toggle translate-x-full class (Tailwind transform hidden state)
+                if (inboxPanel.classList.contains('translate-x-full')) inboxPanel.classList.remove('translate-x-full');
+                else inboxPanel.classList.add('translate-x-full');
+            });
+            closeInboxBtn && closeInboxBtn.addEventListener('click', () => {
+                inboxPanel && inboxPanel.classList.add('translate-x-full');
+            });
+
+            // Signup / Login demo behaviors
+            signupBtn && signupBtn.addEventListener('click', () => {
+                if (signupModal) signupModal.classList.remove('hidden');
+            });
+            closeSignupModalBtn && closeSignupModalBtn.addEventListener('click', () => {
+                if (signupModal) signupModal.classList.add('hidden');
+            });
+            loginBtn && loginBtn.addEventListener('click', () => {
+                alert('Demo login: you are now logged in anonymously.');
+            });
+
+            // Deposit demo (adds credits visually if wallet element exists)
+            depositBtn && depositBtn.addEventListener('click', () => {
+                if (!walletBalanceEl) return alert('No wallet element found on page.');
+                const current = parseFloat(walletBalanceEl.innerText || '0') || 0;
+                walletBalanceEl.innerText = (current + 1000).toFixed(0);
+                alert('Added 1000 demo credits to your wallet.');
+            });
+
+            // Platform selection => render games and go to games view
+            platformTiles.forEach(tile => {
+                tile.addEventListener('click', () => {
+                    activePlatforms = [];
+                    // Some tiles may have data-crossplay attribute incorrectly used; handle both
+                    const p = tile.getAttribute('data-platform') || tile.dataset.platform || '';
+                    const cross = tile.getAttribute('data-crossplay') || tile.dataset.crossplay || '';
+                    if (p) activePlatforms.push(p);
+                    if (cross) activePlatforms.push(cross);
+                    activePlatforms = [...new Set(activePlatforms.filter(Boolean))];
+
+                    // Render games for first active platform (fallback to console)
+                    const platform = activePlatforms[0] || 'console';
+                    renderGamesForPlatform(platform);
+                    showView('game-selection-screen');
+                });
+            });
+
+            // Render game cards into #game-cards-container
+            function renderGamesForPlatform(platform) {
+                if (!gameCardsContainer) return;
+                gameCardsContainer.innerHTML = '';
+                const list = games[platform] || [];
+                if (list.length === 0) {
+                    gameCardsContainer.innerHTML = '<p class="text-center text-gray-500">No games for this platform yet.</p>';
+                    return;
+                }
+                list.forEach(game => {
+                    const card = document.createElement('div');
+                    card.className = 'game-card bg-primary rounded-xl overflow-hidden cursor-pointer hover:ring-2 ring-purple-600 transition-all duration-300';
+                    card.dataset.game = game.slug;
+                    card.innerHTML = `
+                                <img src="${game.image}" alt="${game.name}" class="w-full h-36 object-cover rounded-t-xl">
+                                <div class="p-4">
+                                    <h3 class="text-lg font-bold">${game.name}</h3>
+                                    <p class="text-xs text-gray-400">${game.description}</p>
+                                </div>
+                            `;
+                    gameCardsContainer.appendChild(card);
+
+                    card.addEventListener('click', () => {
+                        selectedGame = game.slug;
+                        const platformText = activePlatforms.length > 1 ? activePlatforms.join('/') : (activePlatforms[0] || platform);
+                        const title = card.querySelector('h3')?.innerText || game.name;
+                        const lobbyTitleEl = document.getElementById('game-lobby-title');
+                        if (lobbyTitleEl) lobbyTitleEl.innerText = `${title} (${platformText})`;
+                        showView('game-lobby-screen');
+                    });
+                });
+            }
+
+
+            // Create challenge button - when pressed in a game lobby, it will add to global All Open Challenges
+            const createChallengeBtn = qs('#create-challenge-btn');
+            const wagerInput = qs('#wager-amount');
+            document.addEventListener('click', (e) => {
+                // Safety: ignore if listener already attached
+            });
+            if (createChallengeBtn) {
+                createChallengeBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    // determine game name and platform - try to read lobby title if present
+                    const lobbyTitleEl = qs('#game-lobby-title');
+                    let gameName = (lobbyTitleEl && lobbyTitleEl.innerText) ? lobbyTitleEl.innerText.replace(/\s*\(.+\)$/, '').trim() : null;
+                    if (!gameName) {
+                        // fallback: ask user
+                        gameName = prompt('Enter game name for this challenge (demo):', 'EAFC 25') || 'Unknown Game';
+                    }
+                    // platform detection: check activePlatforms global or parse lobby title
+                    let platform = 'Console';
+                    if (lobbyTitleEl && lobbyTitleEl.innerText && lobbyTitleEl.innerText.includes('PC')) platform = 'PC';
+                    else if (lobbyTitleEl && lobbyTitleEl.innerText && lobbyTitleEl.innerText.toLowerCase().includes('mobile')) platform = 'Mobile';
+                    const wager = wagerInput ? Number(wagerInput.value) : 50;
+                    const host = 'You (demo)';
+                    addChallenge({ gameName, platform, wager, host });
+                    // after creating, go back to platforms screen so user sees the All Open Challenges
+                    showView('platform-selection-screen');
+                });
+            }
+            // Back / navigation buttons
+            backToPlatformsBtn && backToPlatformsBtn.addEventListener('click', () => showView('platform-selection-screen'));
+            backToGamesBtn && backToGamesBtn.addEventListener('click', () => showView('game-selection-screen'));
+            backToLobbyBtn && backToLobbyBtn.addEventListener('click', () => showView('game-lobby-screen'));
+            backFromHistoryBtn && backFromHistoryBtn.addEventListener('click', () => showView('platform-selection-screen'));
+            backFromFaqBtn && backFromFaqBtn.addEventListener('click', () => showView('platform-selection-screen'));
+            backFromContactBtn && backFromContactBtn.addEventListener('click', () => showView('platform-selection-screen'));
+            backFromProfileEditBtn && backFromProfileEditBtn.addEventListener('click', () => showView('platform-selection-screen'));
+
+            // Simple inbox rendering for demo
+            function renderInbox() {
+                if (!inboxList) return;
+                const messages = [
+                    { sender: 'System', message: 'Welcome to Haze! Your account is ready.' },
+                    { sender: 'Admin', message: 'A new game has been added to Console.' }
+                ];
+                inboxList.innerHTML = '';
+                messages.forEach(m => {
+                    const el = document.createElement('div');
+                    el.className = 'bg-secondary p-3 rounded-lg';
+                    el.innerHTML = `<h4 class="text-sm font-semibold">${m.sender}</h4><p class="text-xs text-gray-400">${m.message}</p>`;
+                    inboxList.appendChild(el);
+                });
+            }
+            renderInbox();
+
+            // Close other possible off-canvas elements on load
+            if (inboxPanel) inboxPanel.classList.add('translate-x-full');
+
+            // Accessibility: close overlay with Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    menuOverlay && menuOverlay.classList.remove('active');
+                    inboxPanel && inboxPanel.classList.add('translate-x-full');
+                }
+            });
+        });
+    </script>
+    <h2>Sign Up</h2>
+    <form action="signup.php" method="POST">
+        <input type="email" name="email" placeholder="Enter email" required />
+        <input type="password" name="password" placeholder="Enter password" required />
+        <button type="submit">Sign Up</button>
+    </form>
+
+</body>
+</html>

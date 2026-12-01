@@ -1,0 +1,15 @@
+{
+  "name": "audio-jack",
+  "version": "1.0.0",
+  "description": "Audio Jack by kemakoded: static site plus a small Gemini proxy",
+  "main": "server.js",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "@google/genai": "^1.31.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+/* MyRoomza design tokens */
+@theme {
+  --color-navy-950: #071433;
+  --color-navy-900: #0b1f4b;
+  --color-navy-800: #12306b;
+  --color-royal-700: #1c47b8;
+  --color-royal-600: #2557d6;
+  --color-royal-500: #3d71ee;
+  --color-royal-100: #e3ecff;
+  --color-royal-50: #f0f5ff;
+  --color-coral-600: #d9441f;
+  --color-coral-700: #b93717;
+  --color-coral-100: #ffe9e2;
+  --color-ink: #1f2933;
+  --color-muted: #52606d;
+  --color-line: #dbe3f0;
+  --color-surface: #f5f8fc;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(11 31 75 / 0.06), 0 8px 24px -12px rgb(11 31 75 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(11 31 75 / 0.08), 0 18px 40px -16px rgb(11 31 75 / 0.32);
+  --shadow-panel: 0 24px 60px -20px rgb(7 20 51 / 0.45);
+}
+
+:root {
+  --bottom-nav-h: 4rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: #fff;
+  overflow-x: hidden;
+}
+
+/* Visible focus for everything keyboard reachable */
+:focus-visible {
+  outline: 3px solid var(--color-royal-500);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Space for the fixed mobile bottom nav + safe area */
+.has-bottom-nav {
+  padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1024px) {
+  .has-bottom-nav {
+    padding-bottom: 0;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  transition: background-color .2s, transform .2s, box-shadow .2s, border-color .2s;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--color-royal-600);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--color-royal-700);
+}
+
+.btn-accent {
+  background: var(--color-coral-600);
+  color: #fff;
+}
+
+.btn-accent:hover {
+  background: var(--color-coral-700);
+}
+
+.btn-outline {
+  border: 1.5px solid var(--color-line);
+  background: #fff;
+  color: var(--color-navy-900);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-royal-500);
+  background: var(--color-royal-50);
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+.field {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.75rem;
+  border: 1.5px solid var(--color-line);
+  background: #fff;
+  font-size: 1rem;
+  color: var(--color-ink);
+}
+
+.field:hover {
+  border-color: #b9c7e0;
+}
+
+.reveal {
+  animation: reveal .6s ease both;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #eaf0f9 25%, #f5f8fc 37%, #eaf0f9 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: 0.75rem;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+/* Map markers (Leaflet divIcons) */
+.mr-pin-wrap {
+  background: none;
+  border: 0;
+}
+
+.mr-pin {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--color-navy-900);
+  color: #fff;
+  font: 700 12px/1 var(--font-sans), sans-serif;
+  border: 2px solid #fff;
+  box-shadow: 0 4px 12px rgb(7 20 51 / .4);
+  white-space: nowrap;
+  transition: transform .15s, background-color .15s;
+  transform-origin: bottom center;
+}
+
+.mr-pin-active {
+  background: var(--color-coral-600);
+  transform: scale(1.18);
+  z-index: 10;
+}
+
+.mr-cluster span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--color-royal-600);
+  color: #fff;
+  font: 800 14px/1 var(--font-sans), sans-serif;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 14px rgb(7 20 51 / .4);
+}
+
+.mr-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-sans), sans-serif;
+}
+
+.mr-popup img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.mr-popup strong {
+  color: var(--color-navy-900);
+  font-size: 14px;
+}
+
+.mr-popup span,
+.mr-popup em {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.mr-popup a {
+  color: #fff !important;
+  background: var(--color-royal-600);
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.leaflet-container {
+  font-family: var(--font-sans), sans-serif;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* The showpiece motion (hero video, logo bulb, map waves and pop-ups) is brand-defining and always plays. It is decorative, silent and
+     the hero video has its own pause button. Only hover lifts and smooth scrolling are switched off for "reduce motion". */
+  .card-hover:hover {
+    transform: none;
+  }
+}
+/* ---- Live map "wallpaper": drifting waves, pop-ups, pings ---- */
+@keyframes mr-wave-x { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes mr-wave-bob { 0%, 100% { transform: translate3d(0, calc(var(--bob, 8px) * -1), 0); } 50% { transform: translate3d(0, var(--bob, 8px), 0); } }
+@keyframes mr-aurora { 0%, 100% { opacity: .55; transform: translate3d(0, 0, 0) scale(1); } 50% { opacity: .9; transform: translate3d(12%, 6%, 0) scale(1.15); } }
+@keyframes mr-pop-in { 0% { opacity: 0; scale: .55; translate: 0 10px; } 60% { opacity: 1; scale: 1.05; translate: 0 -2px; } 100% { opacity: 1; scale: 1; translate: 0 0; } }
+@keyframes mr-pop-out { to { opacity: 0; scale: .8; translate: 0 8px; } }
+@keyframes mr-ring { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes mr-ping { 0%, 100% { transform: scale(.7); opacity: .55; } 50% { transform: scale(1.25); opacity: .15; } }
+.mr-wave-x { animation: mr-wave-x 30s linear infinite; will-change: transform; }
+.mr-wave-bob { animation: mr-wave-bob 9s ease-in-out infinite; will-change: transform; }
+.mr-aurora { background: radial-gradient(closest-side, rgb(255 154 107 / .35), rgb(61 113 238 / .2) 55%, transparent 75%); filter: blur(30px); animation: mr-aurora 16s ease-in-out infinite; }
+.mr-pop { animation: mr-pop-in .5s cubic-bezier(.2, .9, .3, 1.2) both; }
+.mr-pop-out { animation: mr-pop-out .45s ease-in forwards; }
+.mr-ring { animation: mr-ring 1.8s ease-out infinite; }
+.mr-ping { animation: mr-ping 3.2s ease-in-out infinite; }
+
+/* ---- "Roomza" lights up like a bulb: flickers on, then settles into a warm orange glow ---- */
+.mr-bulb { --bulb-off: #8a99b8; --bulb-on: #e8590c; --bulb-glow: rgb(255 140 40 / .55); animation: mr-bulb-on 2.2s .35s both, mr-bulb-hum 4s 2.6s ease-in-out infinite; }
+.mr-bulb-light { --bulb-off: rgb(255 255 255 / .38); --bulb-on: #ffb066; --bulb-glow: rgb(255 150 60 / .85); }
+@keyframes mr-bulb-on {
+  0%, 6% { color: var(--bulb-off); text-shadow: none; }
+  8% { color: var(--bulb-on); text-shadow: 0 0 10px var(--bulb-glow); }
+  11% { color: var(--bulb-off); text-shadow: none; }
+  22% { color: var(--bulb-off); text-shadow: none; }
+  24% { color: var(--bulb-on); text-shadow: 0 0 12px var(--bulb-glow); }
+  27% { color: var(--bulb-off); text-shadow: none; }
+  40% { color: var(--bulb-on); text-shadow: 0 0 14px var(--bulb-glow); }
+  43% { color: var(--bulb-off); text-shadow: none; }
+  46% { color: var(--bulb-on); text-shadow: 0 0 16px var(--bulb-glow); }
+  52% { color: var(--bulb-off); text-shadow: none; }
+  62% { color: var(--bulb-on); text-shadow: 0 0 10px var(--bulb-glow); }
+  100% { color: var(--bulb-on); text-shadow: 0 0 14px var(--bulb-glow), 0 0 30px var(--bulb-glow); }
+}
+@keyframes mr-bulb-hum { 0%, 100% { text-shadow: 0 0 14px var(--bulb-glow), 0 0 30px var(--bulb-glow); } 50% { text-shadow: 0 0 10px var(--bulb-glow), 0 0 22px var(--bulb-glow); } }
+.mr-bulb-win { animation: mr-win-on 2.2s .35s both; }
+@keyframes mr-win-on { 0%, 6% { opacity: .15; } 8% { opacity: 1; } 11%, 22% { opacity: .15; } 24% { opacity: 1; } 27% { opacity: .15; } 40% { opacity: 1; } 43% { opacity: .15; } 46% { opacity: 1; } 52% { opacity: .15; } 62%, 100% { opacity: 1; } }
+
+/* ---- Leaflet fixes for Tailwind's preflight (img max-width/height:auto) that cause thin white seams and squashed tiles ---- */
+.leaflet-container img,
+.leaflet-container .leaflet-tile,
+.leaflet-container .leaflet-marker-icon,
+.leaflet-container .leaflet-marker-shadow { max-width: none !important; max-height: none !important; }
+.leaflet-container .leaflet-tile { outline: 1px solid transparent; }
+.leaflet-container { background: #dfe8f4; z-index: 0; }
+.leaflet-container .mr-popup img { width: 100%; height: 110px; max-width: 100% !important; }
+.leaflet-container a.leaflet-popup-close-button { color: #52606d; }
+
+/* Slow "Ken Burns" push-in on pop-up photos so each card feels like a clip */
+.mr-kb { animation: mr-kb 7s ease-out both; }
+@keyframes mr-kb { from { transform: scale(1.02); } to { transform: scale(1.16); } }
