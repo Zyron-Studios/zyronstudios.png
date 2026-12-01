@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.png" alt="Zyron Studios logo" width="260">
+<img src="9C4287ED-04EC-4CC3-B9F5-74E2764369FE (1).png" alt="Zyron Studios logo" width="260">
 
 # Zyron Studios
 
