@@ -1,1 +1,100 @@
-# zyronstudios.png
+<div align="center">
+
+<img src="assets/logo.png" alt="Zyron Studios logo" width="260">
+
+# Zyron Studios
+
+**DREAM • DESIGN • DEVELOP**
+
+### AI & Digital Creative Studio
+
+*Turn your ideas into powerful digital solutions.*
+
+[![Email](https://img.shields.io/badge/Email-hello%40zyronstudios.co.za-0A1FE0?style=for-the-badge&logo=gmail&logoColor=white)](mailto:wearezyronstudios@gmail.com)
+
+</div>
+
+---
+
+## About
+
+Zyron Studios is a South African digital studio built by a team of students and professionals with expertise in software development, graphic design, game creation and AI. We design and build fast, modern, mobile-friendly digital products for small businesses, students and creators, so your brand and your product look and feel like they belong together.
+
+---
+
+## Services
+
+| | Service | What you get |
+|---|---------|--------------|
+| 01 | **UI/UX Design** | Modern, intuitive interfaces with a focus on great user experience |
+| 02 | **Web Development** | High-performance websites built for speed, scalability and growth |
+| 03 | **App Development** | Innovative mobile and web applications |
+| 04 | **SEO & AI Optimisation** | Get found on search engines and AI platforms |
+| 05 | **Logo Creation & Brand Identity** | Memorable brand identities and logos that stand out |
+| 06 | **AI & Graphic Design** | Stunning visuals, creative content and AI-powered design solutions |
+| 07 | **Game Creation** | Roblox games and lightweight interactive experiences |
+| 08 | **Automation** | Streamlined workflows, from orders and payments to notifications and delivery |
+
+### Website Design from R1,100
+
+A modern, high-performance website that builds trust, boosts engagement and grows your business.
+
+**Modern design** • **Fast & secure** • **Built to convert** • **Mobile responsive**
+
+---
+
+## Featured Work
+
+| Project | Description | Live | Source |
+|---------|-------------|------|--------|
+| **My Roomza** | Student accommodation finder for NMU students in Gqeberha | [View live](https://YOUR-LINK) | [Repo](https://github.com/YOUR-USERNAME/my-roomza) |
+| **Roofing Company Site** | Lead-generation site with quote and inspection booking | [View live](https://YOUR-LINK) | [Repo](https://github.com/YOUR-USERNAME/roofing-site) |
+| **Project 3** | One-line description of what it does and who it is for | [View live](https://YOUR-LINK) | [Repo](https://github.com/YOUR-USERNAME/project-3) |
+
+## How We Work
+
+1. **Discover**: you tell us what you need and who it is for.
+2. **Quote**: a clear price and timeline, no surprises.
+3. **Build**: you see progress along the way and can give feedback early.
+4. **Launch**: your product goes live, and we support you after handover.
+
+---
+
+## Tech Stack
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=csharp&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
+![Photoshop](https://img.shields.io/badge/Photoshop-31A8FF?style=flat-square&logo=adobephotoshop&logoColor=white)
+![Illustrator](https://img.shields.io/badge/Illustrator-FF9A00?style=flat-square&logo=adobeillustrator&logoColor=white)
+![Canva](https://img.shields.io/badge/Canva-00C4CC?style=flat-square&logo=canva&logoColor=white)
+![Figma](https://img.shields.io/badge/Figma-F24E1E?style=flat-square&logo=figma&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
+![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white)
+![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white)
+![Roblox Studio](https://img.shields.io/badge/Roblox_Studio-00A2FF?style=flat-square&logo=roblox&logoColor=white)
+![Lua](https://img.shields.io/badge/Lua-2C2D72?style=flat-square&logo=lua&logoColor=white)
+
+---
+
+## Get in Touch
+
+Have a project in mind? Send us a short message with what you need and we will reply with next steps.
+
+📩 **[wearezyronstudios@gmail.com](mailto:wearezyronstudios@gmail.com)**
+
+**Let's build something extraordinary.**
+
+---
+
+<div align="center">
+
+**DREAM • DESIGN • DEVELOP**
+
+© 2026 Zyron Studios
+
+</div>
