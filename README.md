@@ -47,7 +47,7 @@ A modern, high-performance website that builds trust, boosts engagement and grow
 
 | Project | Description | Live | Source |
 |---------|-------------|------|--------|
-| **My Roomza** | Student accommodation finder for NMU students in Gqeberha | [View live](https://YOUR-LINK) | [Repo](https://github.com/YOUR-USERNAME/my-roomza) |
+| **My Roomza** | Student accommodation finder for NMU students in Gqeberha | [View live](https://zyron-studios.github.io/zyronstudios.png/Myroomza/) | [Repo](https://github.com/zyron-studios/zyronstudios.png/tree/main/Myroomza) |
 | **Roofing Company Site** | Lead-generation site with quote and inspection booking | [View live](https://YOUR-LINK) | [Repo](https://github.com/YOUR-USERNAME/roofing-site) |
 | **Project 3** | One-line description of what it does and who it is for | [View live](https://YOUR-LINK) | [Repo](https://github.com/YOUR-USERNAME/project-3) |
 
