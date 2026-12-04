@@ -1,0 +1,522 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ondine Springs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;500;700&display=swap">
+<style>
+/* Layout concept: a sunlit hero that floods as you scroll, then one long descent into an aquifer. Depth sets colour. */
+:root{
+  --sea:#0F6E98;
+  --sky1:#BFE8F5; --sky2:#EAF9FD;
+  --navy:#052A44;
+  --ink:#E6F6FB;
+  --ink-dim:rgba(230,246,251,.72);
+  --accent:#7FE3FF;
+  --cap:#0B4D73; --label:#F4FBFD; --labelink:#052A44; --water:#5FC4E6;
+  --f-display:'Unbounded','Trebuchet MS',system-ui,sans-serif;
+  --f-body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sea);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;overflow-x:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;line-height:1.08;letter-spacing:-0.02em;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto}
+.ln{display:block;overflow:hidden;padding-bottom:.12em}
+.ln>span{display:block;transform:translateY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.ln>span.pre{transform:translateY(108%)}
+.rv{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.pre{opacity:.25;transform:translateY(28px)}
+
+/* intro curtain: pure CSS, ends hidden */
+.curtain{position:fixed;inset:0;z-index:100;background:#031F36;display:grid;place-items:end start;
+  padding:24px max(16px,env(safe-area-inset-left,0px));color:#E6F6FB;font-family:var(--f-display);
+  animation:curtain 1.5s cubic-bezier(.7,0,.2,1) forwards;pointer-events:none}
+.curtain b{font-weight:400;font-size:clamp(3rem,14vw,9rem);line-height:1}
+.curtain small{display:block;font-family:var(--f-body);font-size:13px;opacity:.7;margin-bottom:8px}
+@keyframes curtain{0%,55%{transform:translateY(0);visibility:visible}99%{transform:translateY(-100%);visibility:visible}100%{transform:translateY(-100%);visibility:hidden}}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));
+  color:var(--navy);transition:color .4s,background .4s}
+nav.dark{color:var(--ink);background:rgba(1,11,22,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-family:var(--f-display);font-size:15px;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand i{width:14px;height:20px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:currentColor;display:inline-block;transform:rotate(180deg)}
+.links{display:flex;gap:26px;font-size:15px}
+.links a{text-decoration:none;opacity:.85}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 24px;font:700 15px var(--f-body);cursor:pointer;text-decoration:none;
+  background:var(--navy);color:#EAF9FD;transition:transform .2s,background .3s,color .3s}
+.btn:hover{transform:translateY(-2px)}
+nav.dark .btn{background:var(--accent);color:#031F36}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+@media(max-width:760px){.links{display:none}}
+
+/* hero */
+.hero{position:relative;z-index:1;min-height:100svh;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  padding:calc(96px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-left,0px)) 170px;
+  background:radial-gradient(900px 500px at 78% 8%,rgba(255,255,255,.9),transparent 60%),linear-gradient(var(--sky1),var(--sky2));
+  color:var(--navy);transition:background .8s;overflow:hidden}
+.hero-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;min-height:calc(100svh - 300px)}
+.hero h1{font-size:clamp(2.1rem,5.2vw,4.8rem)}
+.hero p.lead{margin-top:22px;max-width:520px;font-size:18px;color:#0A3A5C}
+.hero .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.ghost{color:var(--navy)}
+.stage{position:relative;margin-bottom:56px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:18px;min-width:0}
+.bottle{width:min(240px,52vw);height:auto;filter:drop-shadow(0 30px 30px rgba(5,42,68,.28));animation:bob 6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-14px) rotate(1.5deg)}}
+.pills{display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(255,255,255,.65);box-shadow:inset 0 0 0 1px rgba(5,42,68,.12)}
+.pills button{border:0;background:transparent;border-radius:999px;padding:9px 16px;font:700 14px var(--f-body);color:var(--navy);cursor:pointer;transition:background .3s,color .3s}
+.pills button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.hint{font-size:13px;color:#0A3A5C;text-align:center}
+@media(max-width:860px){
+  .hero{padding-top:calc(84px + env(safe-area-inset-top,0px));padding-bottom:120px}
+  .hero-grid{grid-template-columns:1fr;min-height:0;gap:22px}
+  .hero p.lead{font-size:16px}
+  .stage{gap:12px;margin-bottom:0}
+  .stage .pills{order:1}.stage .hint{order:2}.stage .bottle{order:3;width:112px;margin-top:6px}
+}
+
+/* flood layer */
+.flood{position:fixed;left:0;right:0;bottom:0;height:100svh;z-index:5;pointer-events:none;background:var(--sea);will-change:transform;transform:translateY(calc(100svh - 96px))}
+.flood::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,0) 0,rgba(255,255,255,.14) 22%,transparent 60%)}
+.flood .w{position:absolute;left:0;top:-79px;width:200%;height:80px;fill:var(--sea);animation:wave 9s linear infinite}
+.flood .w.b{top:-92px;opacity:.5;animation-duration:14s;animation-direction:reverse}
+@keyframes wave{to{transform:translateX(-50%)}}
+.rays{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:repeating-linear-gradient(104deg,transparent 0 90px,rgba(190,240,255,.14) 120px,transparent 190px 300px);
+  -webkit-mask-image:linear-gradient(#000,transparent 80%);mask-image:linear-gradient(#000,transparent 80%);animation:sway 12s ease-in-out infinite alternate}
+@keyframes sway{from{transform:translateX(-40px) skewX(-3deg)}to{transform:translateX(40px) skewX(3deg)}}
+.vig{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 35%,transparent 30%,rgba(0,5,12,.88) 100%)}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+.depth{position:fixed;z-index:40;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  font:500 13px var(--f-display);color:var(--ink);background:rgba(1,11,22,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-radius:999px;padding:9px 16px;opacity:0;transition:opacity .4s;font-variant-numeric:tabular-nums}
+.depth.on{opacity:1}
+
+main{position:relative;z-index:10}
+section{position:relative}
+.sec{padding-block:clamp(80px,12vw,160px)}
+
+/* marquee */
+.marq{margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));overflow:hidden;padding:34px 0;border-block:1px solid rgba(230,246,251,.16)}
+.marq-track{display:flex;gap:48px;white-space:nowrap;width:max-content;will-change:transform;font:500 clamp(1.4rem,4vw,2.6rem) var(--f-display);color:var(--accent)}
+.marq-track span{display:flex;align-items:center;gap:48px}
+.marq-track span::after{content:"";width:14px;height:14px;border-radius:50%;border:2px solid currentColor;opacity:.7}
+
+/* statement */
+.state{font:500 clamp(1.7rem,4.6vw,3.7rem)/1.22 var(--f-display);letter-spacing:-0.02em;max-width:1100px}
+.state span{opacity:.2;transition:opacity .15s}
+
+/* process */
+.proc-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.proc-head{position:sticky;top:120px;align-self:start}
+.proc-head h2{font-size:clamp(2rem,4.4vw,3.6rem)}
+.proc-head p{margin-top:20px;color:var(--ink-dim);max-width:420px}
+.stages{list-style:none;margin:0;padding:0;border-left:2px solid rgba(230,246,251,.25)}
+.stage-row{position:relative;padding:0 0 56px 34px}
+.stage-row::before{content:"";position:absolute;left:-9px;top:10px;width:16px;height:16px;border-radius:50%;background:var(--sea);border:3px solid var(--accent)}
+.stage-row .m{font:500 clamp(1.9rem,4vw,3rem) var(--f-display);color:var(--accent)}
+.stage-row h3{font-size:1.15rem;margin:8px 0 10px;font-weight:500;letter-spacing:0}
+.stage-row p{color:var(--ink-dim);max-width:520px}
+@media(max-width:860px){.proc-grid{grid-template-columns:1fr;gap:34px}.proc-head{position:static}}
+
+/* range */
+.range-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.range-head h2{font-size:clamp(2rem,4.6vw,3.8rem);max-width:760px}
+.range-head p{max-width:360px;color:var(--ink-dim)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+.tile{position:relative;padding:34px 28px 30px;border-radius:28px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transform-style:preserve-3d;transition:transform .25s ease-out;overflow:hidden;min-width:0}
+.tile:nth-child(2){margin-top:56px}
+.tile:nth-child(3){margin-top:112px}
+.tile::after{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.2),transparent 60%);pointer-events:none}
+.tile svg{width:92px;height:auto;display:block;margin-bottom:22px}
+.tile h3{font-size:1.6rem}
+.tile .sz{color:var(--ink-dim);font-size:15px;margin:6px 0 18px}
+.tile dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:15px;font-variant-numeric:tabular-nums}
+.tile dt{color:var(--ink-dim)}
+.tile dd{margin:0;text-align:right}
+@media(max-width:900px){.tiles{grid-template-columns:1fr}.tile:nth-child(n){margin-top:0}}
+
+/* lab */
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.lab h2{font-size:clamp(2rem,4.4vw,3.6rem)}
+.lab p.sub{margin-top:20px;color:var(--ink-dim);max-width:460px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:34px 24px;margin-top:40px}
+.num b{display:block;font:500 clamp(2rem,4.6vw,3.4rem)/1 var(--f-display);color:var(--accent);font-variant-numeric:tabular-nums}
+.num span{display:block;margin-top:8px;color:var(--ink-dim);font-size:15px}
+.lookup{border-radius:28px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);padding:34px 28px;min-width:0}
+.lookup h3{font-size:1.3rem;margin-bottom:8px}
+.lookup p{color:var(--ink-dim);font-size:15px}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:18px}
+.field label{font-size:14px;color:var(--ink-dim)}
+.field input,.field select{font:500 16px var(--f-body);color:var(--ink);background:rgba(1,11,22,.4);border:1px solid rgba(230,246,251,.3);border-radius:12px;padding:14px 16px;width:100%}
+.field input::placeholder{color:rgba(230,246,251,.45)}
+.lookup .btn{margin-top:20px;background:var(--accent);color:#031F36}
+.result{margin-top:20px;font-size:15px;min-height:1.6em;color:var(--accent)}
+@media(max-width:900px){.lab-grid{grid-template-columns:1fr;gap:40px}}
+
+/* supply */
+.supply h2{font-size:clamp(2rem,4.6vw,3.8rem);margin-bottom:48px;max-width:820px}
+.rows{border-top:1px solid rgba(230,246,251,.22)}
+.row{display:grid;grid-template-columns:.7fr 1.3fr auto;gap:24px;align-items:baseline;padding:34px 0;border-bottom:1px solid rgba(230,246,251,.22);position:relative;transition:padding .35s}
+.row::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--accent);transition:width .5s}
+.row:hover::after{width:100%}
+.row h3{font-size:1.5rem}
+.row p{color:var(--ink-dim);max-width:560px}
+.row .tag{font:500 14px var(--f-display);color:var(--accent);white-space:nowrap}
+@media(max-width:760px){.row{grid-template-columns:1fr;gap:8px}}
+
+/* cta + footer */
+.cta-sec{padding-block:clamp(90px,14vw,190px);text-align:center}
+.cta-sec h2{font-size:clamp(2.2rem,6.4vw,5.4rem);max-width:900px;margin:0 auto}
+.cta-sec p{margin:22px auto 0;max-width:480px;color:var(--ink-dim)}
+.form{max-width:520px;margin:40px auto 0;text-align:left}
+.form .btn{margin-top:22px;width:100%;justify-content:center;background:var(--accent);color:#031F36}
+.msg{margin-top:16px;text-align:center;font-size:15px;color:var(--accent);min-height:1.6em}
+footer{position:relative;z-index:10;padding:34px 0 calc(90px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(230,246,251,.16);font-size:14px;color:var(--ink-dim)}
+
+/* zyron */
+.zbtn{position:fixed;z-index:60;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  border:0;border-radius:999px;padding:11px 16px;font:700 13px var(--f-body);background:#fff;color:#031F36;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.zpanel{position:fixed;z-index:60;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));
+  width:min(340px,calc(100vw - 28px));background:#031F36;color:var(--ink);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.zpanel h3{font:500 15px var(--f-display);letter-spacing:0;margin-bottom:12px}
+.zpanel ul{margin:0 0 12px;padding-left:18px;font-size:14px;line-height:1.55}
+.zpanel p{font-size:13px;color:var(--ink-dim)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .bottle,.flood .w,.rays,.curtain{animation:none}
+  .curtain{visibility:hidden}
+  .ln>span,.rv{transition:none}
+}
+</style>
+
+<div class="curtain" aria-hidden="true"><div><small>Borehole 7, descending</small><b id="cnt">0</b></div></div>
+
+<nav id="nav"><div class="nav-in">
+  <a class="brand" href="#top"><i></i>Ondine Springs</a>
+  <div class="links"><a href="#process">The descent</a><a href="#range">Range</a><a href="#lab">Lab</a><a href="#supply">Supply</a></div>
+  <a class="btn" href="#order">Order a crate</a>
+</div></nav>
+
+<div class="flood" id="flood" aria-hidden="true">
+  <svg class="w b" viewBox="0 0 1200 80" preserveAspectRatio="none"><path d="M0 40 C100 0 200 80 300 40 C400 0 500 80 600 40 C700 0 800 80 900 40 C1000 0 1100 80 1200 40 V80 H0Z"/></svg>
+  <svg class="w" viewBox="0 0 1200 80" preserveAspectRatio="none"><path d="M0 44 C100 8 200 76 300 44 C400 12 500 76 600 44 C700 8 800 76 900 44 C1000 12 1100 76 1200 44 V80 H0Z"/></svg>
+</div>
+<div class="rays" id="rays" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="vig" id="vig" aria-hidden="true"></div>
+<div class="depth" id="depth" aria-hidden="true">Depth 0 m</div>
+
+<header class="hero" id="top">
+  <div class="hero-grid">
+    <div>
+      <h1><span class="ln"><span>Drawn from</span></span><span class="ln"><span>212 metres</span></span><span class="ln"><span>below.</span></span></h1>
+      <p class="lead">Ondine Springs takes rain that spent sixty years inside Eastern Cape sandstone, cleans it in seven quiet stages and seals it in glass. Scroll, and follow the water down.</p>
+      <div class="cta"><a class="btn" href="#range">Find your bottle</a><a class="btn ghost" href="#lab">Read the 14 tests</a></div>
+    </div>
+    <div class="stage">
+      <svg class="bottle" viewBox="0 0 200 480" role="img" aria-label="Ondine Springs glass bottle">
+        <defs><clipPath id="bc"><path d="M76 44H124V100C124 130 168 150 168 200V440Q168 466 142 466H58Q32 466 32 440V200C32 150 76 130 76 100Z"/></clipPath></defs>
+        <rect x="72" y="8" width="56" height="38" rx="7" style="fill:var(--cap);transition:fill .6s"/>
+        <path d="M76 44H124V100C124 130 168 150 168 200V440Q168 466 142 466H58Q32 466 32 440V200C32 150 76 130 76 100Z" fill="rgba(255,255,255,.32)"/>
+        <g clip-path="url(#bc)">
+          <rect x="20" y="150" width="170" height="330" style="fill:var(--water);transition:fill .6s" opacity=".85"/>
+          <g id="bub" opacity="0"><circle cx="70" cy="420" r="3" fill="#fff"/><circle cx="95" cy="380" r="2.4" fill="#fff"/><circle cx="120" cy="430" r="3.4" fill="#fff"/><circle cx="140" cy="340" r="2.2" fill="#fff"/><circle cx="82" cy="320" r="2" fill="#fff"/><circle cx="128" cy="270" r="2.6" fill="#fff"/><circle cx="60" cy="250" r="2" fill="#fff"/></g>
+          <rect x="32" y="262" width="136" height="124" style="fill:var(--label);transition:fill .6s"/>
+          <text x="100" y="296" text-anchor="middle" font-family="Unbounded,Trebuchet MS,sans-serif" font-size="16" style="fill:var(--labelink);transition:fill .6s">ONDINE</text>
+          <text x="100" y="316" text-anchor="middle" font-family="Unbounded,Trebuchet MS,sans-serif" font-size="9" style="fill:var(--labelink)">SPRINGS</text>
+          <text id="vname" x="100" y="352" text-anchor="middle" font-family="Unbounded,Trebuchet MS,sans-serif" font-size="14" style="fill:var(--labelink)">STILL</text>
+          <text x="100" y="372" text-anchor="middle" font-family="Manrope,sans-serif" font-size="9" style="fill:var(--labelink)">Borehole 7 · 212 m</text>
+        </g>
+        <path d="M44 210V430" stroke="rgba(255,255,255,.7)" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M82 60V104" stroke="rgba(255,255,255,.7)" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M76 44H124V100C124 130 168 150 168 200V440Q168 466 142 466H58Q32 466 32 440V200C32 150 76 130 76 100Z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2"/>
+      </svg>
+      <div class="pills" role="group" aria-label="Choose a finish">
+        <button type="button" data-v="still" aria-pressed="true">Still</button>
+        <button type="button" data-v="sparkling" aria-pressed="false">Sparkling</button>
+        <button type="button" data-v="mineral" aria-pressed="false">Mineral</button>
+      </div>
+      <div class="hint">Pick a finish and the whole page changes colour.</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="marq" aria-label="Facts about Ondine Springs"><div class="marq-track" id="mq">
+    <span>Borehole 7</span><span>212 m down</span><span>Sandstone aquifer</span><span>Seven stages</span><span>0.02 µm filtration</span><span>Returnable glass</span><span>Batch-coded caps</span>
+    <span>Borehole 7</span><span>212 m down</span><span>Sandstone aquifer</span><span>Seven stages</span><span>0.02 µm filtration</span><span>Returnable glass</span><span>Batch-coded caps</span>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <p class="state" id="state">Rain fell on an Eastern Cape ridge before your grandparents were born. It spent sixty years moving through sandstone, losing everything it did not need. We draw it slowly, clean it gently, and then get out of its way.</p>
+  </div></section>
+
+  <section class="sec" id="process"><div class="wrap proc-grid">
+    <div class="proc-head">
+      <h2><span class="ln"><span>One direction:</span></span><span class="ln"><span>down, then out.</span></span></h2>
+      <p class="rv">Watch the depth readout in the corner. Every stage below is a real step in our plant, and the colour of the page is the colour of the water at that depth.</p>
+    </div>
+    <ol class="stages">
+      <li class="stage-row rv"><div class="m">212 m</div><h3>Borehole 7</h3><p>Water is drawn at 3 litres a second and never pushed. The aquifer refills faster than we take from it, and a level sensor shuts the pump if that ever changes.</p></li>
+      <li class="stage-row rv"><div class="m">40 m</div><h3>Sand and gravel bed</h3><p>A graded bed takes out silt and grit before the water reaches anything delicate.</p></li>
+      <li class="stage-row rv"><div class="m">0.5 µm</div><h3>Carbon block</h3><p>Removes anything that tastes of earth instead of rain.</p></li>
+      <li class="stage-row rv"><div class="m">0.02 µm</div><h3>Hollow-fibre ultrafiltration</h3><p>Membranes fine enough to hold back bacteria and cysts without stripping the water flat.</p></li>
+      <li class="stage-row rv"><div class="m">9 mg/L Mg</div><h3>Mineral balance</h3><p>A measured dose of magnesium and calcium bicarbonate goes back in, so the water has a taste worth noticing.</p></li>
+      <li class="stage-row rv"><div class="m">254 nm</div><h3>Ultraviolet, then ozone</h3><p>Light first, then a short ozone dose, so the bottle never needs chlorine.</p></li>
+      <li class="stage-row rv"><div class="m">4 sec</div><h3>Filled and capped</h3><p>Bottles are filled in a cleanroom bay and capped within four seconds, each cap stamped with its batch code.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="sec" id="range"><div class="wrap">
+    <div class="range-head">
+      <h2><span class="ln"><span>Three waters.</span></span><span class="ln"><span>One aquifer.</span></span></h2>
+      <p>Move your cursor across a bottle and the light follows it. On a phone, just scroll.</p>
+    </div>
+    <div class="tiles">
+      <article class="tile" style="--w:#5FC4E6;--l:#F4FBFD;--c:#0B4D73">
+        <svg viewBox="0 0 100 240" aria-hidden="true"><rect x="36" y="2" width="28" height="18" rx="4" fill="var(--c)"/><path d="M38 20H62V50C62 64 84 72 84 98V212Q84 232 68 232H32Q16 232 16 212V98C16 72 38 64 38 50Z" fill="var(--w)" opacity=".85" stroke="rgba(255,255,255,.8)" stroke-width="1.5"/><rect x="16" y="120" width="68" height="62" fill="var(--l)"/><path d="M24 104V210" stroke="rgba(255,255,255,.7)" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Still</h3><div class="sz">500 ml and 750 ml glass</div>
+        <dl><dt>Dissolved minerals</dt><dd>38 mg/L</dd><dt>pH</dt><dd>7.4</dd><dt>Best with</dt><dd>Anything</dd></dl>
+      </article>
+      <article class="tile" style="--w:#62E0C6;--l:#0B3B3A;--c:#0B7A6B">
+        <svg viewBox="0 0 100 240" aria-hidden="true"><rect x="36" y="2" width="28" height="18" rx="4" fill="var(--c)"/><path d="M38 20H62V50C62 64 84 72 84 98V212Q84 232 68 232H32Q16 232 16 212V98C16 72 38 64 38 50Z" fill="var(--w)" opacity=".85" stroke="rgba(255,255,255,.8)" stroke-width="1.5"/><rect x="16" y="120" width="68" height="62" fill="var(--l)"/><path d="M24 104V210" stroke="rgba(255,255,255,.7)" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="90" r="2" fill="#fff"/><circle cx="58" cy="106" r="2.4" fill="#fff"/><circle cx="70" cy="84" r="1.8" fill="#fff"/></svg>
+        <h3>Sparkling</h3><div class="sz">330 ml glass</div>
+        <dl><dt>Dissolved minerals</dt><dd>41 mg/L</dd><dt>Bubble</dt><dd>Fine, slow</dd><dt>Best with</dt><dd>Seafood, citrus</dd></dl>
+      </article>
+      <article class="tile" style="--w:#7FB4C9;--l:#1E2A33;--c:#B8892D">
+        <svg viewBox="0 0 100 240" aria-hidden="true"><rect x="36" y="2" width="28" height="18" rx="4" fill="var(--c)"/><path d="M38 20H62V50C62 64 84 72 84 98V212Q84 232 68 232H32Q16 232 16 212V98C16 72 38 64 38 50Z" fill="var(--w)" opacity=".85" stroke="rgba(255,255,255,.8)" stroke-width="1.5"/><rect x="16" y="120" width="68" height="62" fill="var(--l)"/><path d="M24 104V210" stroke="rgba(255,255,255,.7)" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Mineral</h3><div class="sz">1 litre glass</div>
+        <dl><dt>Dissolved minerals</dt><dd>112 mg/L</dd><dt>Calcium / Magnesium</dt><dd>24 / 9 mg/L</dd><dt>Best with</dt><dd>Red meat, cheese</dd></dl>
+      </article>
+    </div>
+  </div></section>
+
+  <section class="sec lab" id="lab"><div class="wrap lab-grid">
+    <div>
+      <h2><span class="ln"><span>Read our</span></span><span class="ln"><span>homework.</span></span></h2>
+      <p class="sub rv">Every cap carries a batch code. Type it in and read the tests that batch passed before it left the plant.</p>
+      <div class="nums">
+        <div class="num"><b data-n="14">14</b><span>tests per batch</span></div>
+        <div class="num"><b data-n="0.02" data-d="2">0.02</b><span>micron filtration</span></div>
+        <div class="num"><b data-n="38">38</b><span>mg/L in our Still</span></div>
+        <div class="num"><b data-n="7.4" data-d="1">7.4</b><span>pH, bottle to bottle</span></div>
+      </div>
+    </div>
+    <form class="lookup rv" id="lookup" novalidate>
+      <h3>Batch lookup</h3>
+      <p>Try the sample code below.</p>
+      <div class="field"><label for="batch">Batch code</label><input id="batch" value="OS-1203-B" autocomplete="off"></div>
+      <button class="btn" type="submit">Show the tests</button>
+      <div class="result" id="result" role="status"></div>
+    </form>
+  </div></section>
+
+  <section class="sec supply" id="supply"><div class="wrap">
+    <h2><span class="ln"><span>Delivered the way</span></span><span class="ln"><span>you drink it.</span></span></h2>
+    <div class="rows">
+      <div class="row rv"><h3>Homes</h3><p>Returnable 20 litre refills swapped at your gate on a fixed day. We collect the empties, wash them and send them back down the line.</p><span class="tag">Weekly or fortnightly</span></div>
+      <div class="row rv"><h3>Restaurants</h3><p>750 ml glass with a label in your colours, collected washed and refilled every week. No plastic on the table, and nothing to throw away at the end of service.</p><span class="tag">Glass, weekly</span></div>
+      <div class="row rv"><h3>Offices</h3><p>Coolers with an ultraviolet tap, serviced every eight weeks, and a monthly report of how many bottles you did not send to landfill.</p><span class="tag">Serviced, every 8 weeks</span></div>
+    </div>
+  </div></section>
+
+  <section class="cta-sec" id="order"><div class="wrap">
+    <h2><span class="ln"><span>Come down for</span></span><span class="ln"><span>a glass.</span></span></h2>
+    <p class="rv">Tell us where you are and we will tell you how soon we can deliver.</p>
+    <form class="form" id="order-form" novalidate>
+      <div class="field"><label for="nm">Your name</label><input id="nm" autocomplete="name" placeholder="Thandi Mokoena"></div>
+      <div class="field"><label for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="ar">Delivery area</label><select id="ar"><option>Gqeberha</option><option>Kariega</option><option>Jeffreys Bay</option><option>Other, ask us</option></select></div>
+      <button class="btn" type="submit">Request a first crate</button>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+  </div></section>
+
+  <footer><div class="wrap">Ondine Springs is a made-up brand. Demo home page by Zyron Studios.</div></footer>
+</main>
+
+<button class="zbtn" id="zb" type="button" aria-expanded="false" aria-controls="zp">Zyron Studios effects</button>
+<div class="zpanel" id="zp" hidden>
+  <h3>Effects on this page</h3>
+  <ul>
+    <li>Scroll-driven flood and underwater descent</li>
+    <li>Intro curtain with counter</li>
+    <li>Masked line reveals on headings</li>
+    <li>Rising bubbles, light rays and marine snow</li>
+    <li>Marquee that speeds up with your scroll</li>
+    <li>Statement text that fills in as you read</li>
+    <li>Tilting glass tiles that catch the light</li>
+    <li>Finish switcher that re-themes the page</li>
+  </ul>
+  <p>Scroll slowly and watch the colours darken. Tap Sparkling or Mineral at the top.</p>
+</div>
+
+<script>
+(function(){
+  var doc=document, root=doc.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touch=!window.matchMedia('(hover: hover)').matches;
+  var $=function(s){return doc.querySelector(s)};
+  var flood=$('#flood'),rays=$('#rays'),vig=$('#vig'),depth=$('#depth'),nav=$('#nav'),mq=$('#mq'),stateEl=$('#state');
+
+  /* curtain counter */
+  var cnt=$('#cnt'),t0=performance.now();
+  (function tick(n){var k=Math.min(1,(n-t0)/1100);cnt.textContent=Math.round(k*212);if(k<1)requestAnimationFrame(tick)})(t0);
+
+  /* palettes */
+  var V={
+    still:{name:'STILL',accent:'#7FE3FF',sky1:'#BFE8F5',sky2:'#EAF9FD',cap:'#0B4D73',label:'#F4FBFD',ink:'#052A44',water:'#5FC4E6',
+      stops:['#0F6E98','#0A4F7A','#06304F','#031B2E','#010B16'],bub:0},
+    sparkling:{name:'SPARKLING',accent:'#9CFFE0',sky1:'#C6F3E8',sky2:'#EBFBF6',cap:'#0B7A6B',label:'#0B3B3A',ink:'#C8FFF0',water:'#62E0C6',
+      stops:['#0A6F73','#075058','#05333E','#021D26','#010B10'],bub:1},
+    mineral:{name:'MINERAL',accent:'#F2D58C',sky1:'#CFDDE8',sky2:'#EEF3F7',cap:'#B8892D',label:'#1E2A33',ink:'#F2D58C',water:'#7FB4C9',
+      stops:['#17607A','#0F4660','#0A2E44','#061A29','#020C14'],bub:0}
+  };
+  var cur=V.still;
+  function hex(h){return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
+  function mix(stops,p){
+    var f=Math.max(0,Math.min(1,p))*(stops.length-1),i=Math.min(stops.length-2,Math.floor(f)),k=f-i;
+    var a=hex(stops[i]),b=hex(stops[i+1]);
+    return 'rgb('+a.map(function(x,j){return Math.round(x+(b[j]-x)*k)}).join(',')+')';
+  }
+  function setVariant(key){
+    cur=V[key];var s=root.style;
+    s.setProperty('--accent',cur.accent);s.setProperty('--sky1',cur.sky1);s.setProperty('--sky2',cur.sky2);
+    s.setProperty('--cap',cur.cap);s.setProperty('--label',cur.label);s.setProperty('--labelink',cur.ink);s.setProperty('--water',cur.water);
+    $('#vname').textContent=cur.name;
+    $('#bub').setAttribute('opacity',cur.bub?'1':'0');
+    doc.querySelectorAll('.pills button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===key?'true':'false')});
+    update();
+  }
+  doc.querySelectorAll('.pills button').forEach(function(b){b.addEventListener('click',function(){setVariant(b.dataset.v)})});
+
+  /* scroll engine */
+  var vh=innerHeight,total=1,sy=0,lastY=0,vel=0,mqx=0;
+  function measure(){vh=innerHeight;total=Math.max(1,doc.documentElement.scrollHeight-vh)}
+  function update(){
+    sy=scrollY;var p=Math.min(1,sy/total);
+    var r=Math.min(1,sy/(vh*0.85));r=1-Math.pow(1-r,2);
+    var band=96,ty=(1-r)*(vh-band);
+    flood.style.transform='translateY('+ty+'px)';
+    var col=mix(cur.stops,p);
+    root.style.setProperty('--sea',col);
+    doc.body.style.background=col;
+    vig.style.opacity=(p*0.95*r).toFixed(3);
+    rays.style.opacity=(Math.max(0,1-p*2.4)*r*0.9).toFixed(3);
+    depth.textContent='Depth '+Math.round(p*212)+' m';
+    depth.classList.toggle('on',sy>vh*0.3);
+    nav.classList.toggle('dark',sy>vh*0.55);
+    fxLevel=r;fxDeep=p;
+  }
+  var fxLevel=0,fxDeep=0;
+
+  /* canvas bubbles + marine snow */
+  var cv=$('#fx'),cx=cv.getContext('2d'),W=0,H=0,dpr=Math.min(2,devicePixelRatio||1),parts=[];
+  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+  function seed(){
+    parts=[];var n=W<700?26:56;
+    for(var i=0;i<n;i++)parts.push({x:Math.random()*W,y:Math.random()*H,r:1.5+Math.random()*5,s:.3+Math.random()*1.1,w:Math.random()*6.28,snow:i%3===0});
+  }
+  function draw(){
+    cx.clearRect(0,0,W,H);
+    if(fxLevel>0.05){
+      for(var i=0;i<parts.length;i++){
+        var q=parts[i];
+        if(q.snow){
+          q.y+=q.s*.25+vel*.02;q.x+=Math.sin(q.w+=.01)*.2;
+          if(q.y>H+4)q.y=-4;
+          cx.fillStyle='rgba(220,245,255,'+(.15+fxDeep*.5)*fxLevel+')';
+          cx.beginPath();cx.arc(q.x,q.y,Math.max(1,q.r*.3),0,6.283);cx.fill();
+        }else{
+          q.y-=q.s*(reduce?0:1.2)+Math.abs(vel)*.04;q.x+=Math.sin(q.w+=.02)*.4;
+          if(q.y<-10){q.y=H+10;q.x=Math.random()*W}
+          cx.strokeStyle='rgba(235,250,255,'+.55*fxLevel+')';cx.lineWidth=1.2;
+          cx.beginPath();cx.arc(q.x,q.y,q.r,0,6.283);cx.stroke();
+          cx.fillStyle='rgba(255,255,255,'+.16*fxLevel+')';
+          cx.beginPath();cx.arc(q.x-q.r*.3,q.y-q.r*.3,q.r*.3,0,6.283);cx.fill();
+        }
+      }
+    }
+  }
+
+  /* word fill */
+  var words=stateEl.textContent.trim().split(/\s+/);
+  stateEl.innerHTML=words.map(function(w){return '<span>'+w+'</span>'}).join(' ');
+  var wsp=stateEl.querySelectorAll('span');
+  function fill(){
+    var rc=stateEl.getBoundingClientRect();
+    var pr=(vh*0.82-rc.top)/(rc.height+vh*0.25);
+    pr=Math.max(0,Math.min(1,pr));
+    wsp.forEach(function(s,i){var k=(pr*1.15*wsp.length-i);s.style.opacity=Math.max(.2,Math.min(1,k)).toFixed(2)});
+  }
+
+  /* marquee */
+  function marq(){
+    var half=mq.scrollWidth/2;
+    mqx-=(reduce?0:0.6+Math.abs(vel)*0.35);
+    if(-mqx>=half+48)mqx+=half+48;
+    mq.style.transform='translate3d('+mqx+'px,0,0)';
+  }
+
+  function loop(){
+    vel+=((scrollY-lastY)-vel)*.15;lastY=scrollY;
+    marq();fill();draw();
+    requestAnimationFrame(loop);
+  }
+
+  /* reveals, added by script only for below-the-fold items */
+  var targets=doc.querySelectorAll('.rv,.proc-head .ln>span,.range-head .ln>span,.lab .ln>span,.supply .ln>span,.cta-sec .ln>span');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}})},{threshold:.15});
+  if(!reduce)targets.forEach(function(el){var rc=el.getBoundingClientRect();if(rc.top>innerHeight){el.classList.add('pre');io.observe(el)}});
+
+  /* counters */
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;cio.unobserve(e.target);if(reduce)return;
+    var el=e.target,end=parseFloat(el.dataset.n),d=parseInt(el.dataset.d||0,10),st=performance.now();
+    (function s(n){var k=Math.min(1,(n-st)/1100);el.textContent=(end*(1-Math.pow(1-k,3))).toFixed(d);if(k<1)requestAnimationFrame(s);else el.textContent=end.toFixed(d)})(st);
+  })},{threshold:.6});
+  doc.querySelectorAll('.num b').forEach(function(b){cio.observe(b)});
+
+  /* tilt */
+  if(!touch&&!reduce)doc.querySelectorAll('.tile').forEach(function(t){
+    t.addEventListener('pointermove',function(e){
+      var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      t.style.transform='perspective(800px) rotateY('+((x-.5)*12)+'deg) rotateX('+((.5-y)*12)+'deg)';
+      t.style.setProperty('--mx',(x*100)+'%');t.style.setProperty('--my',(y*100)+'%');
+    });
+    t.addEventListener('pointerleave',function(){t.style.transform=''});
+  });
+
+  /* forms: demo only */
+  $('#lookup').addEventListener('submit',function(e){
+    e.preventDefault();var v=$('#batch').value.trim()||'OS-1203-B';
+    $('#result').textContent='Batch '+v.toUpperCase()+': 14 of 14 tests passed. This is demo data, so no real batch was checked.';
+  });
+  $('#order-form').addEventListener('submit',function(e){
+    e.preventDefault();$('#msg').textContent='This is a demo, so nothing was sent.';
+  });
+
+  /* zyron panel */
+  var zb=$('#zb'),zp=$('#zp');
+  function zt(o){zp.hidden=!o;zb.setAttribute('aria-expanded',o?'true':'false')}
+  zb.addEventListener('click',function(){zt(zp.hidden)});
+  doc.addEventListener('keydown',function(e){if(e.key==='Escape')zt(false)});
+
+  addEventListener('scroll',update,{passive:true});
+  addEventListener('resize',function(){measure();size();seed();update()});
+  measure();size();seed();update();
+  setTimeout(function(){measure();update()},600);
+  loop();
+})();
+</script>
+
+</body></html>
