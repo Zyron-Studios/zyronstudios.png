@@ -47,9 +47,11 @@ A modern, high-performance website that builds trust, boosts engagement and grow
 
 | Project | Description | Live | Source |
 |---------|-------------|------|--------|
-| **My Roomza** | Student accommodation finder for NMU students in Gqeberha | [View live](https://zyron-studios.github.io/zyronstudios.png/Myroomza/) | [Repo](https://github.com/zyron-studios/zyronstudios.png/tree/main/Myroomza) |
-| **Roofing Company Site** | Lead-generation site with quote and inspection booking | [View live](https://YOUR-LINK) | [Repo](https://github.com/YOUR-USERNAME/roofing-site) |
-| **Project 3** | One-line description of what it does and who it is for | [View live](https://YOUR-LINK) | [Repo](https://github.com/YOUR-USERNAME/project-3) |
+| **Frame** | Photography portfolio website | [View live](https://zyron-studios.github.io/zyronstudios.png/Frame/) | [Repo](https://github.com/zyron-studios/zyronstudios.png/tree/main/Frame) |
+| **Roven Roofing** | Lead-generation site with quote and inspection booking | [View live](https://zyron-studios.github.io/zyronstudios.png/roven-roofing/) | [Repo](https://github.com/zyron-studios/zyronstudios.png/tree/main/roven-roofing) |
+| **Haiden Motor** | Car dealership website | [View live](https://zyron-studios.github.io/zyronstudios.png/Haiden%20Motor/) | [Repo](https://github.com/zyron-studios/zyronstudios.png/tree/main/Haiden%20Motor) |
+| **Ondine Springs** | Water purification and delivery website | [View live](https://zyron-studios.github.io/zyronstudios.png/Ondine%20Springs/) | [Repo](https://github.com/zyron-studios/zyronstudios.png/tree/main/Ondine%20Springs) |
+| **Calder & Voss** | Law firm website | [View live](https://zyron-studios.github.io/zyronstudios.png/Calder%20%26%20vos/Calder%20%26%20Voss%20Law.html) | [Repo](https://github.com/zyron-studios/zyronstudios.png/tree/main/Calder%20%26%20vos) |
 
 ## How We Work
 
