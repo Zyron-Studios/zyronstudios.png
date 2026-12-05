@@ -25,6 +25,20 @@ Every project below runs live in your browser. Click a preview to open it.
 <table>
 <tr>
 <td width="50%" valign="top">
+<a href="https://www.syoka.co.za/"><img src="previews/syoka.webp" alt="Syoka Projects preview" width="100%"></a>
+<h3>Syoka Projects</h3>
+<p><b>Client project.</b> Company website for Syoka Projects (Pty) Ltd, "Structuring the Future of South Africa".</p>
+<p><a href="https://www.syoka.co.za/"><b>Live site</b></a></p>
+</td>
+<td width="50%" valign="top">
+<img src="previews/campus-pulse.webp" alt="Campus Pulse preview" width="100%">
+<h3>Campus Pulse</h3>
+<p><b>App in development.</b> Student life in one app: campus map and navigation, a live timetable, Study With Me rooms with timers and leaderboards, location sharing with friends, and Walk With Me safety.</p>
+<p><b>Coming soon</b></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="https://zyron-studios.github.io/zyronstudios.png/Haiden%20Motor/"><img src="previews/haiden-motor.webp" alt="Halden Motor Co. preview" width="100%"></a>
 <h3>Halden Motor Co.</h3>
 <p>Used-car dealership site built around one idea: pick the colour, they find the car.</p>
